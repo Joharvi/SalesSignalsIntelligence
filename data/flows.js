@@ -66,14 +66,11 @@ window.DEMO_FLOWS = {
       number: 'Flow 01',
       name: 'Quoting Flow — New Business',
       tagline: '',
-      description: 'AE navigates to the Signals app and uses an agent to trigger a scenario for an opportunity, sends it to manager for review, generates a deal desk ticket and seamlessly converts the scenario to quote and publishes to Org 62.',
+      description: 'AE receives a signal in the Signals app, reviews an opportunity, picks a pricing scenario, shares for manager feedback, confirms billing, sets terms, and publishes to Org 62.',
       status: 'ready',
       estimatedTime: '~5 min',
-      buttons: [
-        { label: 'Agent →', url: 'index.html?flow=01' }
-      ],
       phases: [
-        { label: '1 · Opportunity Review',  desc: 'AE triggers /quote and reviews the opportunity details in Slack' },
+        { label: '1 · Opportunity Review',  desc: 'AE reviews the opportunity details in Slack' },
         { label: '2 · Pricing Scenarios',   desc: 'Agent generates scenarios — AE picks the best fit' },
         { label: '3 · Manager Feedback',    desc: 'Scenario shared for manager review before submitting' },
         { label: '4 · Billing & Terms',     desc: 'AE confirms billing cycle and sets contract terms' },
@@ -81,28 +78,11 @@ window.DEMO_FLOWS = {
       ]
     },
     {
-      id: '04',
-      number: 'Flow 02',
-      name: 'Quoting Flow — Slackbot',
-      tagline: 'Full-screen Slackbot experience',
-      description: 'AE opens Slackbot from the Slack header. In one full-screen conversation, Slackbot researches the account, models pricing scenarios, builds the deck, gets approval, and publishes the quote to Org 62.',
-      status: 'ready',
-      estimatedTime: '~4 min',
-      phases: [
-        { label: '1 · Ask Slackbot',         desc: 'Open Slackbot from the header and pick a suggested prompt' },
-        { label: '2 · Account Research',     desc: 'Slackbot surfaces account context and customer challenges, with sources' },
-        { label: '3 · Pricing Scenarios',    desc: 'Three ranked scenarios, with details in a side canvas' },
-        { label: '4 · Proposal & Approval',  desc: 'Generate the deck and send the approval request' },
-        { label: '5 · Quote',                desc: 'Publish the approved quote to Org 62 from the chat' }
-      ]
-    },
-    {
       id: '02',
-      number: 'Flow 03',
-      name: 'Quoting Flow: Existing Business',
+      number: 'Flow 02',
+      name: 'Quoting Flow: Add On',
       tagline: 'Renewal and Expansion',
-      startUrl: 'index.html?flow=02',
-      description: 'AE navigates to the Signals app and uses an agent to trigger a scenario for cross sell against renewal opportunity, sends to manager for review, generates a deal desk ticket and seamlessly converts the scenario to quote and publishes to Org 62.',
+      description: 'AE pulls account footprint and deal scenarios, negotiates discount levels against approval tiers, and publishes the quote to Org 62.',
       status: 'ready',
       estimatedTime: '~5 min',
       phases: [
@@ -114,16 +94,32 @@ window.DEMO_FLOWS = {
     },
     {
       id: '03',
-      number: 'Flow 04',
+      number: 'Flow 03',
       name: 'Quoting Flow — Early Renewal',
       tagline: '',
       description: 'AE triggers an early renewal for an existing customer. Assistant confirms the contract, surfaces the credit memo, auto-pings SOPs for the QST, and guides through billing and terms.',
-      status: 'wip',
+      status: 'ready',
       estimatedTime: '~3 min',
       phases: [
         { label: '1 · Early Renewal Signal',  desc: 'Renewal opportunity flagged in the Home tab table' },
         { label: '2 · Contract Confirmation', desc: 'Agent confirms existing contract terms and credit memo' },
         { label: '3 · Billing & Terms',       desc: 'Guide through billing cycle and payment terms' }
+      ]
+    },
+    {
+      id: '04',
+      number: 'Flow 04',
+      name: 'Quoting Flow — Slackbot',
+      tagline: 'Full-screen Slackbot experience',
+      description: 'AE opens Slackbot from the Slack header. In one full-screen conversation, Slackbot researches the account, models pricing scenarios, builds the deck, gets approval, and publishes the quote to Org 62.',
+      status: 'ready',
+      estimatedTime: '~4 min',
+      phases: [
+        { label: '1 · Ask Slackbot',         desc: 'Open Slackbot from the header and pick a suggested prompt' },
+        { label: '2 · Account Research',     desc: 'Slackbot surfaces account context and customer challenges, with sources' },
+        { label: '3 · Pricing Scenarios',    desc: 'Three ranked scenarios, with details in a side canvas' },
+        { label: '4 · Proposal & Approval',  desc: 'Generate the deck and send the approval request' },
+        { label: '5 · Quote',                desc: 'Publish the approved quote to Org 62 from the chat' }
       ]
     }
   ]

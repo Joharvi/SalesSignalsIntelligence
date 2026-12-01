@@ -1,7 +1,7 @@
 /* ---------- Composer ---------- */
 
   /* Composer */
-  .composer { display: block; border-top: 1px solid var(--slack-hairline); padding: 8px 20px 12px; flex-shrink: 0; }
+  .composer { display: block; border-top: 1px solid var(--slack-hairline); padding: 8px 20px 12px; }
   .composer-wrap {
     border: 1px solid rgba(94,93,96,.13); border-radius: 8px;
     overflow: hidden; background: #fff;
@@ -68,6 +68,16 @@
   .app-home-preview tr.highlight { background: #FFF8E4; }
 
 
+/* ---------- Date divider ---------- */
+  .date-divider {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 20px 8px;
+    font-size: 12px; font-weight: 700; color: var(--slack-text-muted);
+  }
+  .date-divider::before, .date-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--slack-hairline);
+  }
+
 /* ---------- Flow switcher + pills + split-table ---------- */
 
   /* ── Flow switcher ── */
@@ -110,8 +120,14 @@
   .flow-03 { display: none; }
   body.show-flow-01 .flow-01 { display: block; }
   body.show-flow-02 .flow-02 { display: block; }
+  #nb-similar-scenarios { display: none; }
   body.show-flow-03 .flow-03 { display: block; }
   .banner.info { background: #F0F7FE; border-color: #ACD4F5; color: #0B5085; }
+  @keyframes radioPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(0,122,90,.7); }
+    70%  { box-shadow: 0 0 0 5px rgba(0,122,90,0); }
+    100% { box-shadow: 0 0 0 0 rgba(0,122,90,0); }
+  }
   @keyframes proposalPulse {
     0%   { box-shadow: 0 0 0 0 rgba(0,122,90,.55); }
     70%  { box-shadow: 0 0 0 10px rgba(0,122,90,0); }
@@ -121,26 +137,25 @@
     0%, 100% { box-shadow: 2px 0 8px rgba(0,0,0,0.25), 0 0 0 0 rgba(196,121,227,0.55); transform: translateY(-50%) scale(1); }
     50%       { box-shadow: 2px 0 8px rgba(0,0,0,0.25), 0 0 0 7px rgba(196,121,227,0); transform: translateY(-50%) scale(1.05); }
   }
-  #btn-generate-deck,
-  #label-next-action-deck,
-  #label-pick-scenario-recommended,
-  #label-deck-next-approval,
-  #btn-billing-enter-manually,
-  #btn-open-billing-form,
-  #btn-save-billing,
-  #btn-proceed-to-terms,
-  #label-chk-quote-terms,
-  #btn-confirm-terms,
-  #btn-publish-org62,
-  #btn-submit-dd,
-  #btn-dd-wait-what,
-  #label-dd-wait-notify,
-  #btn-dd-wait-submit,
-  #notif-dd-link,
-  #btn-notif-accept,
-  #btn-dd-accept-suggestion,
-  #btn-dd-nudge-send,
-  #btn-dd-proceed-quote,
+  #radio-straight-renewal,
+  #er-chk-quote-terms {
+    animation: radioPulse 1.6s ease-out infinite;
+    border-radius: 50%;
+  }
+  #btn-start-goodyear,
+  #btn-confirm-opp,
+  #btn-confirm-contract,
+  #btn-submit-renewal-type,
+  #btn-credits-continue,
+  #btn-submit-sops,
+  #btn-er-billing-continue,
+  #btn-billing-from-email,
+  #btn-confirm-billing-details,
+  #btn-yes-set-terms,
+  #er-btn-build-terms,
+  #btn-confirm-proceed-quote,
+  #btn-hold-for-sops,
+  #btn-er-publish-org62,
   #btn-url-submit,
   #btn-pov-add-context,
   #btn-pov-context-submit,

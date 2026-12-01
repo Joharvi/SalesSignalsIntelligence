@@ -80,8 +80,6 @@
             return '<a class="card-btn' + (i === 0 ? ' card-btn-primary' : ' card-btn-secondary') + '" href="' + b.url + '">' + b.label + '</a>';
           }).join('') +
           '</div>';
-      } else if (flow.modalButton) {
-        bottomHTML = '<div class="card-btns"><span class="card-btn card-btn-primary modal-trigger-btn">' + flow.modalButton + ' →</span></div>';
       } else {
         bottomHTML = '<div class="arrow">→</div>';
       }
@@ -140,7 +138,7 @@
     } else {
       startBtn.textContent = 'Start demo →';
       startBtn.className = 'modal-btn-start';
-      startBtn.href = flow.startUrl || ('index.html?flow=' + flow.id);
+      startBtn.href = 'index.html?flow=' + flow.id;
     }
 
     document.getElementById('flow-modal').classList.add('open');
@@ -167,8 +165,7 @@
 
     // Modal controls
     document.getElementById('modal-close-btn').addEventListener('click', closeModal);
-    var cancelBtn = document.getElementById('modal-cancel-btn');
-    if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+    document.getElementById('modal-cancel-btn').addEventListener('click', closeModal);
     document.getElementById('flow-modal').addEventListener('click', function(e) {
       if (e.target === this) closeModal();
     });

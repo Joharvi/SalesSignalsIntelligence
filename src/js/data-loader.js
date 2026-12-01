@@ -16,7 +16,6 @@
 var STEP_LABELS    = window.DEMO_STEP_LABELS;
 var ER_STEP_LABELS = window.DEMO_ER_STEP_LABELS;
 var NB_STEP_LABELS = window.DEMO_NB_STEP_LABELS;
-var EB_STEP_LABELS = window.DEMO_EB_STEP_LABELS;
 var PHASE_DATA     = window.DEMO_PHASE_DATA;
 
 // ── 2. Inject account data into [data-account] elements ────

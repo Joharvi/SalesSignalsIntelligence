@@ -12,10 +12,6 @@
     document.getElementById('stepLabel').textContent = STEP_LABELS[idx].label;
   }
 
-  function stopPulse(el) {
-    if (el) el.style.animation = 'none';
-  }
-
   function advance(ids, btnEl) {
     // Disable the clicked action row so buttons don't fire twice.
     if (btnEl) {
@@ -25,12 +21,8 @@
           b.disabled = true;
           b.style.opacity = '0.55';
           b.style.cursor = 'not-allowed';
-          stopPulse(b);
         });
       }
-      // Also stop pulse on the button itself and any wrapping label
-      stopPulse(btnEl);
-      if (btnEl.closest('label')) stopPulse(btnEl.closest('label'));
     }
     ids.forEach(id => {
       const el = document.getElementById(id);
@@ -62,6 +54,7 @@
     if (tab === 'home') {
       homePane.style.display = '';
       tabHome.classList.add('active');
+      tabHome.style.animation = ''; // clear pulse when user navigates to Home
     } else if (tab === 'about') {
       aboutPane.style.display = '';
       tabAbout.classList.add('active');
@@ -72,27 +65,9 @@
   }
 
   // Make tabs clickable
-  document.getElementById('tab-home').addEventListener('click', () => {
-    switchTab('home');
-    document.getElementById('tab-home').style.animation = 'none';
-  });
+  document.getElementById('tab-home').addEventListener('click', () => switchTab('home'));
   document.getElementById('tab-messages').addEventListener('click', () => switchTab('messages'));
   document.getElementById('tab-about').addEventListener('click', () => switchTab('about'));
-
-  // Stop pulse animation on any pulsing element when it is clicked,
-  // and on all siblings in the same .bk-actions row.
-  document.addEventListener('click', e => {
-    const el = e.target.closest('button, label, a');
-    if (!el) return;
-    // Stop pulse on the clicked element
-    el.style.animation = 'none';
-    // Stop pulse on all siblings in the same action row
-    const row = el.closest('.bk-actions');
-    if (row) row.querySelectorAll('button, label, a').forEach(b => { b.style.animation = 'none'; });
-    // Stop pulse on any wrapping label
-    const lbl = el.closest('label');
-    if (lbl) lbl.style.animation = 'none';
-  }, true);
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
@@ -103,20 +78,9 @@
     }
   });
 
-  // ---- Home tab notification ----
-  function showBellNotification() {
-    // Show notification at top of Home tab
-    const notif = document.getElementById('home-dd-notification');
-    if (notif) notif.style.display = 'block';
-    // Pulse the Home tab so the user knows to click it
-    const homeTab = document.getElementById('tab-home');
-    if (homeTab) homeTab.style.animation = 'proposalPulse 1.6s ease-out infinite';
-  }
-
   // ---- Opp detail panel ----
   function openDDPanel(evt) {
     if (evt) evt.preventDefault();
-    document.getElementById('notif-dropdown') && (document.getElementById('notif-dropdown').style.display = 'none');
     document.getElementById('dd-panel-overlay').style.display = 'block';
     document.getElementById('dd-panel').style.transform = 'translateX(0)';
   }
@@ -218,6 +182,8 @@
     }
   }
 
+  let _stepHistory = [];
+
   function restart() {
     closeOppPanel();
     // Switch back to Home tab.
@@ -309,6 +275,10 @@
     if (erBillingConfirmed) erBillingConfirmed.style.display = 'none';
     const erBillingModal = document.getElementById('er-billing-modal-overlay');
     if (erBillingModal) erBillingModal.style.display = 'none';
+    const erBillingChoiceActions = document.getElementById('er-billing-choice-actions');
+    if (erBillingChoiceActions) erBillingChoiceActions.style.display = '';
+    const erBillingConfirmActions = document.getElementById('er-billing-confirm-actions');
+    if (erBillingConfirmActions) erBillingConfirmActions.style.display = 'none';
     // Reset terms checkboxes and submit button
     document.querySelectorAll('#step-er-terms input[type="checkbox"]').forEach(c => {
       if (c.id === 'er-chk-credit-qst') { c.checked = true; c.disabled = true; }
@@ -347,14 +317,23 @@
     const nbCanvasModal = document.getElementById('nb-canvas-modal-overlay');
     if (nbCanvasModal) nbCanvasModal.style.display = 'none';
 
+    // Reset next-action radio buttons for both flows
+    document.querySelectorAll('input[name="next-action"]').forEach(r => {
+      r.disabled = (r.value === 'onepager' || r.value === 'more-scenarios');
+      r.checked  = r.value === 'approval';
+    });
+    document.querySelectorAll('input[name="nb-next-action"]').forEach(r => {
+      r.disabled = r.value !== 'deck';
+      r.checked  = r.value === 'deck';
+    });
+
     // Reset counter based on active flow.
-    if (activeFlow === '02') {
+    if (activeFlow === '03') {
       _stepHistory = ['step-home-er'];
-      ebUpdateCounter('step-home-er');
-      updatePanel('step-home-er');
+      erUpdateCounter('step-home-er');
       const el = document.getElementById('step-home-er');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else if (activeFlow === '03') {
+    } else if (activeFlow === '02') {
       _stepHistory = ['nb-step-home'];
       nbUpdateCounter('nb-step-home');
     } else {
@@ -382,18 +361,18 @@
     },
     recommended: {
       label: 'Scenario 2 (Recommended)',
-      total: '$118,240',
+      total: '$96,404',
       disc: '10%',
       term: '12 months (01/01/2027 – 12/31/2027)',
-      billingTotal: '$101,925',
+      billingTotal: '$96,404',
       billingDisc: '10% blended',
       billingTerm: '12 mo · 01/01/2027 – 12/31/2027',
       billingApprover: 'Alex Chen (Manager)',
       approver: 'Alex Chen (Manager) · SLA ~4 business hours',
       approverShort: 'Alex Chen',
-      threshold: '10% ≤ 20% Manager ceiling · DD approved · within policy',
-      products: '3 line items · 300 Health Cloud Enterprise users + Agentforce Voice (50 users) + Premier Success',
-      justification: 'Full platform entry for Ascension Health Alliance — Health Cloud Enterprise (300 users) + Agentforce Voice (50 users) + Premier Success. 10% blended discount approved by Deal Desk (DD-2026-04821), below the 20% Manager ceiling. Directly addresses both customer challenges: unifying AmSurg-acquired facilities (Health Cloud) and automating contact center dispatch (Agentforce Voice). Matches 3 comparable won healthcare deals. Projected win probability 61%.',
+      threshold: '10% ≤ 20% Manager ceiling · within policy',
+      products: '3 line items · Health Cloud Enterprise + Agentforce Voice + Premier Success',
+      justification: 'Full platform entry for Ascension Health Alliance — Health Cloud Enterprise + Agentforce Voice + Premier Success. 10% blended discount reflects Deal Desk counter-proposal, stays well inside Manager threshold (20%), and is in line with comparable healthcare contact center new-business deals. Strong outcome-based story for November QBR. Projected win probability 74%.',
     },
     strategic: {
       label: 'Scenario 3',
@@ -478,20 +457,6 @@
     }
   }
 
-  function onNextActionChange() {
-    const btn = document.getElementById('btn-next-action-continue');
-    const label = document.getElementById('label-next-action-deck');
-    if (!btn) return;
-    btn.disabled = false;
-    btn.style.opacity = '';
-    btn.style.cursor = '';
-    // shift pulse: remove from radio label, add to Continue button
-    if (label) label.style.animation = 'none';
-    btn.style.animation = 'proposalPulse 1.6s ease-out infinite';
-    // update left panel CTA to point to Continue
-    updateCounter('step-next-action');
-  }
-
   function handleNextAction(btn) {
     const choice = document.querySelector('input[name="next-action"]:checked');
     if (!choice) return;
@@ -507,30 +472,10 @@
       step.classList.add('visible');
       updateCounter('step-deck-gen');
       setTimeout(() => step.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+    } else if (choice.value === 'edits') {
+      const step = document.getElementById('step-scenarios');
+      if (step) setTimeout(() => step.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
     }
-    // options 1 & 4 intentionally no-op for now
-  }
-
-  function onScenarioChoiceChange() {
-    const btn = document.getElementById('btn-submit-scenario');
-    const label = document.getElementById('label-pick-scenario-recommended');
-    if (!btn) return;
-    btn.disabled = false;
-    btn.style.opacity = '';
-    btn.style.cursor = '';
-    if (label) label.style.animation = 'none';
-    btn.style.animation = 'proposalPulse 1.6s ease-out infinite';
-  }
-
-  function onDDWaitChange() {
-    const btn = document.getElementById('btn-dd-wait-submit');
-    const label = document.getElementById('label-dd-wait-notify');
-    if (!btn) return;
-    btn.disabled = false;
-    btn.style.opacity = '';
-    btn.style.cursor = '';
-    if (label) label.style.animation = 'none';
-    btn.style.animation = 'proposalPulse 1.6s ease-out infinite';
   }
 
   function submitScenarioChoice(btn) {
@@ -565,6 +510,9 @@
       if (key === 'strategic' || key === 'recommended') {
         const ddGate = document.getElementById('step-dealdesk-gate');
         if (ddGate) { ddGate.classList.add('visible'); updateCounter('step-dealdesk-gate'); }
+        // Re-enable Submit Case in case the user came back via "Pick a different scenario"
+        const submitDdBtn = document.getElementById('btn-submit-dd');
+        if (submitDdBtn) { submitDdBtn.disabled = false; submitDdBtn.style.opacity = ''; }
         setTimeout(() => ddGate && ddGate.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
       } else {
         showPOCheck();
@@ -597,8 +545,14 @@
       b.style.cursor = '';
     });
     document.querySelectorAll('.scenario-full').forEach(c => c.classList.remove('picked'));
+    // Re-enable step-pick-scenario so the user can re-submit
+    const recommendedRadio = document.querySelector('input[name="pick-scenario-choice"][value="recommended"]');
+    if (recommendedRadio) { recommendedRadio.disabled = false; recommendedRadio.checked = true; }
+    const pickSubmitBtn = document.querySelector('#step-pick-scenario .bk-actions .btn');
+    if (pickSubmitBtn) { pickSubmitBtn.disabled = false; pickSubmitBtn.style.opacity = ''; }
     setTimeout(() => {
-      document.getElementById('step-scenarios').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const pickStep = document.getElementById('step-pick-scenario');
+      if (pickStep) pickStep.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }, 60);
   }
 
@@ -675,14 +629,6 @@
     setTimeout(() => {
       if (scenEl) scenEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 60);
-    setTimeout(() => {
-      const next = document.getElementById('step-next-action');
-      if (next) {
-        next.classList.add('visible');
-        updateCounter('step-next-action');
-        setTimeout(() => next.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
-      }
-    }, 1200);
   }
 
   function submitConsiderations(btn) {
@@ -791,45 +737,48 @@
   // ---- Billing info ----
 
   function billingInitActions() {
-    return document.querySelector('#step-billing .body > .bk-actions');
+    return document.getElementById('billing-init-actions');
   }
 
   function useBillingFromEmail(btn) {
-    if (btn) btn.closest('.bk-actions').querySelectorAll('button').forEach(b => { b.disabled = true; b.style.opacity = '0.55'; b.style.animation = 'none'; });
-    document.getElementById('billing-from-email').style.display = 'block';
+    // Disable the choice buttons
+    const initActions = document.getElementById('billing-init-actions');
+    if (initActions) {
+      initActions.querySelectorAll('button').forEach(b => { b.disabled = true; b.style.opacity = '0.55'; b.style.cursor = 'not-allowed'; b.style.animation = ''; });
+    }
+    // Hide manual billing step if visible
     const manualStep = document.getElementById('step-manual-billing');
     if (manualStep) manualStep.classList.remove('visible');
-    setTimeout(() => document.getElementById('billing-from-email').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 40);
+    // Show the billing details as a separate agent message
+    const detailsStep = document.getElementById('step-billing-details');
+    if (detailsStep) {
+      detailsStep.classList.add('visible');
+      updateCounter('step-billing-details');
+      setTimeout(() => detailsStep.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+    }
   }
 
   function showManualBilling(btn) {
-    if (btn) btn.closest('.bk-actions').querySelectorAll('button').forEach(b => { b.disabled = true; b.style.opacity = '0.55'; b.style.animation = 'none'; });
-    document.getElementById('billing-from-email').style.display = 'none';
+    const detailsStep = document.getElementById('step-billing-details');
+    if (detailsStep) detailsStep.classList.remove('visible');
     const el = document.getElementById('step-manual-billing');
     if (el) el.classList.add('visible');
     setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 40);
   }
 
   function showBillingConfirmed(contact, email, address, invoice, prebill) {
-    // Disable the original billing step buttons
-    const initActions = billingInitActions();
-    if (initActions) initActions.style.display = 'none';
-    document.getElementById('billing-from-email') && (document.getElementById('billing-from-email').style.display = 'none');
-    document.getElementById('billing-manual') && (document.getElementById('billing-manual').style.display = 'none');
-    // Populate confirmed fields in the new follow-up step
+    // Hide the confirm/edit buttons in billing details step
+    const detailsActions = document.getElementById('billing-details-actions');
+    if (detailsActions) detailsActions.style.display = 'none';
+    // Populate and show the confirmed summary inside step-billing-details
     const setText2 = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     setText2('bc-contact', contact);
     setText2('bc-email', email);
     setText2('bc-address', address);
     setText2('bc-invoice', invoice);
     setText2('bc-prebill', prebill);
-    // Reveal as a new message, not an in-place update
-    const confirmedStep = document.getElementById('step-billing-confirmed');
-    if (confirmedStep) {
-      confirmedStep.classList.add('visible');
-      updateCounter('step-billing-confirmed');
-      setTimeout(() => confirmedStep.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
-    }
+    const confirmed = document.getElementById('billing-confirmed');
+    if (confirmed) confirmed.style.display = 'block';
   }
 
   function revealBillingProceed() {
@@ -845,11 +794,16 @@
           updateCounter('step-dd-response');
           setTimeout(() => ddResp.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
         }
-        // Show bell badge + notification dropdown
-        showBellNotification();
+        // Show notification on Home tab
+        const homeNotif = document.getElementById('home-dd-notification');
+        if (homeNotif) homeNotif.style.display = 'block';
       }, 1800);
+    } else {
+      const el = document.getElementById('step-billing-proceed');
+      if (el) el.classList.add('visible');
+      updateCounter('step-billing-proceed');
+      setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
     }
-    // non-DD path: step-billing-confirmed handles the proceed CTA inline
   }
 
   function confirmBilling(btn) {
@@ -869,9 +823,6 @@
     btn.closest('.bk-actions').querySelectorAll('button').forEach(b => {
       b.disabled = true; b.style.opacity = '0.55'; b.style.cursor = 'not-allowed';
     });
-    // Hide manual billing step so it doesn't appear between confirmed and terms
-    const manualStep = document.getElementById('step-manual-billing');
-    if (manualStep) manualStep.classList.remove('visible');
     const el = document.getElementById('step-terms');
     if (el) el.classList.add('visible');
     updateCounter('step-terms');
@@ -923,11 +874,15 @@
       updateCounter('step-dd-response');
       setTimeout(() => ddResp.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
     }
-    showBellNotification();
+    const homeNotif = document.getElementById('home-dd-notification');
+    if (homeNotif) homeNotif.style.display = 'block';
+    // Pulse the Home tab to draw attention
+    const tabHome = document.getElementById('tab-home');
+    if (tabHome) tabHome.style.animation = 'proposalPulse 1.5s ease-in-out infinite';
   }
 
   function sendDDNudge(btn) {
-    btn.closest('.bk-actions').querySelectorAll('button').forEach(b => { b.disabled = true; b.style.opacity = '0.55'; b.style.animation = 'none'; });
+    btn.closest('.bk-actions').querySelectorAll('button').forEach(b => { b.disabled = true; b.style.opacity = '0.55'; });
     const input = document.getElementById('nudge-draft-input');
     if (input) { input.disabled = true; }
     // Copy edited text into the sent confirmation card
@@ -992,20 +947,8 @@
     }, 1400);
   }
 
-  function onDeckNextActionChange() {
-    const btn = document.getElementById('btn-deck-next-continue');
-    const label = document.getElementById('label-deck-next-approval');
-    if (!btn) return;
-    btn.disabled = false;
-    btn.style.opacity = '';
-    btn.style.cursor = '';
-    if (label) label.style.animation = 'none';
-    btn.style.animation = 'proposalPulse 1.6s ease-out infinite';
-    updateCounter('step-deck-next');
-  }
-
   function handleDeckNextAction(btn, prefix) {
-    const name = (prefix || '') + 'deck-next-action';
+    const name = prefix + 'deck-next-action';
     const choice = document.querySelector('input[name="' + name + '"]:checked');
     if (!choice) return;
     const counter = prefix ? nbUpdateCounter : updateCounter;
@@ -1016,12 +959,14 @@
     btn.closest('.bk-actions').querySelectorAll('button').forEach(b => { b.disabled = true; b.style.opacity = '0.55'; });
     document.querySelectorAll('input[name="' + name + '"]').forEach(r => r.disabled = true);
     if (choice.value === 'approval') {
-      const step = document.getElementById((prefix || '') + 'step-pick-scenario');
-      document.getElementById((prefix || '') + 'step-deck-next').after(step);
+      const step = document.getElementById(prefix + 'step-pick-scenario');
+      // Move the picker below this message so the conversation reads in order
+      document.getElementById(prefix + 'step-deck-next').after(step);
       step.classList.add('visible');
-      counter((prefix || '') + 'step-pick-scenario');
+      counter(prefix + 'step-pick-scenario');
       setTimeout(() => step.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
     }
+    // one-pager & additional scenarios: no-op, matching the earlier next-action menu
   }
 
   function homeAcceptDDSuggestion(btn) {
@@ -1064,6 +1009,7 @@
   function acceptDDProceedToQuote(btn) {
     btn.closest('.bk-actions').querySelectorAll('button').forEach(b => { b.disabled = true; b.style.opacity = '0.55'; });
     window.viaDealDesk = false;
+    // Skip PO check — go directly to billing
     const billing = document.getElementById('step-billing');
     if (billing) {
       billing.classList.add('visible');
@@ -1104,10 +1050,7 @@
     btn.disabled = !anyChecked;
     btn.style.opacity = anyChecked ? '1' : '0.45';
     btn.style.cursor = anyChecked ? 'pointer' : 'not-allowed';
-    btn.style.animation = anyChecked ? 'proposalPulse 1.6s ease-out infinite' : 'none';
-    // Remove pulse from checkbox labels once selection is made
-    const labelEl = document.getElementById('label-chk-quote-terms');
-    if (labelEl) labelEl.style.animation = 'none';
+    btn.style.animation = anyChecked ? 'proposalPulse 1.5s ease-in-out infinite' : '';
   }
 
   function buildTerms(btn) {
@@ -1173,6 +1116,14 @@
     if (el) el.classList.add('visible');
     updateCounter('step-org62');
     setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+    // Show flow-end annotation after a short delay so it lands below step-org62
+    setTimeout(() => {
+      const endEl = document.getElementById('step-flow01-end');
+      if (endEl) {
+        endEl.classList.add('visible');
+        setTimeout(() => endEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+      }
+    }, 600);
   }
 
   function confirmTerms(btn) {
@@ -1304,14 +1255,18 @@
     setHTML('rts-justification', s.justification);
 
     // Reset billing panel to initial state in case it was used in the direct path
-    document.getElementById('billing-from-email').style.display = 'none';
-    document.getElementById('billing-confirmed').style.display = 'none';
+    const billingDetails = document.getElementById('step-billing-details');
+    if (billingDetails) billingDetails.classList.remove('visible');
+    const billingConfirmed = document.getElementById('billing-confirmed');
+    if (billingConfirmed) billingConfirmed.style.display = 'none';
+    const detailsActions = document.getElementById('billing-details-actions');
+    if (detailsActions) detailsActions.style.display = 'flex';
     const proceedStep = document.getElementById('step-billing-proceed');
     if (proceedStep) { proceedStep.classList.remove('visible'); proceedStep.querySelectorAll('button').forEach(b => { b.disabled = false; b.style.opacity = ''; b.style.cursor = ''; }); }
     const manualStep = document.getElementById('step-manual-billing');
     if (manualStep) { manualStep.classList.remove('visible'); manualStep.querySelectorAll('button').forEach(b => { b.disabled = false; b.style.opacity = ''; b.style.cursor = ''; }); }
     const initAct = billingInitActions();
-    if (initAct) initAct.style.display = 'flex';
+    if (initAct) { initAct.style.display = 'flex'; initAct.querySelectorAll('button').forEach(b => { b.disabled = false; b.style.opacity = ''; b.style.cursor = ''; }); }
 
     // Go straight to billing — skip step-userpick (Jordan already stated her choice)
     const el = document.getElementById('step-billing');
@@ -1471,22 +1426,25 @@
       totalList  += list * qty * term;
       totalSales += total;
 
-      // Update the main quote table row
-      const tableRows = document.querySelectorAll(`#edit-${key} ~ table tbody tr, .scenario-full .quote-table tbody tr`);
-      // Update scenario table cells directly via the same card
-      const card = document.getElementById('edit-' + key).closest('.scenario-full');
-      const rows = card.querySelectorAll('.quote-table tbody tr');
-      if (rows[i]) {
-        const cells = rows[i].querySelectorAll('td');
-        // disc col = index 5, sales col = 6, total col = 7
-        if (cells[5]) {
-          cells[5].textContent = disc === 0 ? '0%' : disc + '%';
-          cells[5].className = 'num disc' + (disc === 0 ? ' zero' : '');
+      // Update scenario table cells — use _editPanelParent because the panel may be inside the modal
+      const cardInner = _editPanelParent || document.getElementById('edit-' + key).closest('.scenario-full');
+      if (cardInner) {
+        const rows = cardInner.querySelectorAll('.quote-table tbody tr');
+        if (rows[i]) {
+          const cells = rows[i].querySelectorAll('td');
+          // disc col = index 5, sales col = 6, total col = 7
+          if (cells[5]) {
+            cells[5].textContent = disc === 0 ? '0%' : disc + '%';
+            cells[5].className = 'num disc' + (disc === 0 ? ' zero' : '');
+          }
+          if (cells[6]) cells[6].textContent = fmt(sales);
+          if (cells[7]) cells[7].textContent = fmt(total);
         }
-        if (cells[6]) cells[6].textContent = fmt(sales);
-        if (cells[7]) cells[7].textContent = fmt(total);
       }
     });
+
+    // Close modal first so the panel is back in its original place before DOM lookups
+    closeEdit(key);
 
     // Update grand total in the main table tfoot
     const card = document.getElementById('edit-' + key).closest('.scenario-full');
@@ -1525,10 +1483,116 @@
       sub.textContent = subText + (blended > 0 ? ' · ' + blended.toFixed(1).replace('.0','') + '% blended' : ' · No discount');
     }
 
-    closeEdit(key);
-
     // Scroll to the card
     card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    // Advance to step-next-action once the user has applied edits
+    setTimeout(() => {
+      const next = document.getElementById('step-next-action');
+      if (next && !next.classList.contains('visible')) {
+        next.classList.add('visible');
+        updateCounter('step-next-action');
+        setTimeout(() => next.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+      }
+    }, 600);
+  }
+
+  // ── Add-product secondary modal ──────────────────────────
+  let _addProductScenario = null;
+
+  function openAddProductModal(scenario) {
+    _addProductScenario = scenario;
+    document.getElementById('ap-name').value = 'Agentforce for Service';
+    document.getElementById('ap-sku').value = 'AFS-ENT-USR';
+    document.getElementById('ap-start').value = 'Jan 1, 2027';
+    document.getElementById('ap-end').value = 'Dec 31, 2027';
+    document.getElementById('ap-qty').value = '300';
+    document.getElementById('ap-list').value = '25';
+    document.getElementById('ap-disc').value = '0';
+    recalcAddProduct();
+    document.getElementById('add-product-overlay').classList.add('open');
+  }
+
+  function closeAddProductModal() {
+    document.getElementById('add-product-overlay').classList.remove('open');
+    _addProductScenario = null;
+  }
+
+  function recalcAddProduct() {
+    const list = parseFloat(document.getElementById('ap-list').value) || 0;
+    const qty  = parseInt(document.getElementById('ap-qty').value)   || 1;
+    const disc = Math.min(Math.max(parseFloat(document.getElementById('ap-disc').value) || 0, 0), 50);
+    const selling = list * (1 - disc / 100);
+    const total   = selling * qty;
+    const fmtN = n => '$' + Math.round(n).toLocaleString('en-US');
+    document.getElementById('ap-selling').textContent = fmtN(selling);
+    document.getElementById('ap-total').textContent   = fmtN(total);
+    const ap   = approvalLabel(disc);
+    const pill = document.getElementById('ap-approver');
+    pill.className   = 'approval-pill ' + ap.cls;
+    pill.textContent = ap.label;
+  }
+
+  function submitAddProduct() {
+    const scenario = _addProductScenario;
+    if (!scenario) return;
+    const name  = document.getElementById('ap-name').value.trim()  || 'New Product';
+    const sku   = document.getElementById('ap-sku').value.trim()   || 'CUSTOM';
+    const start = document.getElementById('ap-start').value.trim() || 'Jan 1, 2027';
+    const end   = document.getElementById('ap-end').value.trim()   || 'Dec 31, 2027';
+    const qty   = parseInt(document.getElementById('ap-qty').value)   || 1;
+    const list  = parseFloat(document.getElementById('ap-list').value) || 0;
+    const disc  = Math.min(Math.max(parseFloat(document.getElementById('ap-disc').value) || 0, 0), 50);
+    const selling = list * (1 - disc / 100);
+    const total   = selling * qty;
+    const fmtN  = n => '$' + Math.round(n).toLocaleString('en-US');
+    const ap    = approvalLabel(disc);
+    const pfx   = EDIT_PREFIX[scenario];
+    // Use current input count as the next index so IDs are unique
+    const idx   = document.querySelectorAll(`[data-scenario="${scenario}"]`).length;
+
+    // Add row to edit panel table
+    const editTbody = document.querySelector('#edit-' + scenario + ' tbody');
+    if (!editTbody) return;
+    const tr = document.createElement('tr');
+    tr.style.background = '#F0F7FE';
+    tr.innerHTML = `
+      <td class="edit-td">${name}<br><span style="font-size:10px;color:var(--slack-text-muted);font-family:monospace">${sku}</span></td>
+      <td class="edit-td num">${start}</td>
+      <td class="edit-td num">${end}</td>
+      <td class="edit-td num">${qty}</td>
+      <td class="edit-td num">${fmtN(list)}</td>
+      <td class="edit-td num" id="${pfx}${idx}-sales">${fmtN(selling)}</td>
+      <td class="edit-td num">
+        <input class="disc-input" type="number" min="0" max="50" step="0.5" value="${disc}"
+               data-list="${list}" data-qty="${qty}" data-scenario="${scenario}" data-idx="${idx}"
+               oninput="recalcEdit(this)">%
+      </td>
+      <td class="edit-td num" id="${pfx}${idx}-total">${fmtN(total)}</td>
+      <td class="edit-td num"><span id="${pfx}${idx}-approver" class="approval-pill ${ap.cls}">${ap.label}</span></td>`;
+    editTbody.appendChild(tr);
+
+    // Add corresponding row to the quote table so Apply changes can update it
+    const quoteTbody = document.getElementById('tbody-' + scenario);
+    if (quoteTbody) {
+      const qtr = document.createElement('tr');
+      qtr.dataset.added = 'true';
+      qtr.innerHTML = `
+        <td>${name}<span class="sku">${sku}</span></td>
+        <td class="num">${qty}</td>
+        <td class="num">12 mo</td>
+        <td>${start}</td><td>${end}</td>
+        <td class="num">${fmtN(list)}</td>
+        <td class="num disc${disc === 0 ? ' zero' : ''}">${disc}%</td>
+        <td class="num">${fmtN(selling)}</td>
+        <td class="num">${fmtN(total)}</td>`;
+      quoteTbody.appendChild(qtr);
+    }
+
+    closeAddProductModal();
+    // Trigger grand total recalc in edit panel
+    const anyInput = document.querySelector(`[data-scenario="${scenario}"]`);
+    if (anyInput) recalcEdit(anyInput);
   }
 
   // ── Flow 03 · New Business functions ────────────────────
@@ -1552,32 +1616,34 @@
 
   function nbOpenOppPanel(evt) {
     if (evt) evt.preventDefault();
-    document.getElementById('nb-opp-panel-overlay').classList.add('open');
-    document.getElementById('nb-opp-panel').classList.add('open');
+    const overlay = document.getElementById('nb-opp-panel-overlay');
+    const panel = document.getElementById('nb-opp-panel');
+    if (overlay) overlay.classList.add('open');
+    if (panel) panel.classList.add('open');
   }
 
   function nbCloseOppPanel() {
-    document.getElementById('nb-opp-panel-overlay').classList.remove('open');
-    document.getElementById('nb-opp-panel').classList.remove('open');
+    const overlay = document.getElementById('nb-opp-panel-overlay');
+    const panel = document.getElementById('nb-opp-panel');
+    if (overlay) overlay.classList.remove('open');
+    if (panel) panel.classList.remove('open');
   }
 
   function nbStartFlowFromPanel(btn) {
     nbCloseOppPanel();
-    // Dismiss nudge, highlight row, disable buttons.
     const hint = document.getElementById('nb-hint-start');
     if (hint) hint.style.display = 'none';
     document.getElementById('nb-row-riverside').classList.add('highlight');
     document.querySelectorAll('#nb-step-home button').forEach(b => {
       b.disabled = true; b.style.opacity = '0.55'; b.style.cursor = 'not-allowed';
     });
-    // Switch to Messages and jump straight to challenges — skip step-slashcmd + step-oppsummary.
     switchTab('messages');
-    ['nb-step-challenges', 'nb-step-challenge-confirm'].forEach(id => {
+    ['nb-step-slashcmd', 'nb-step-oppsummary'].forEach(id => {
       document.getElementById(id).classList.add('visible');
     });
-    nbUpdateCounter('nb-step-challenges');
+    nbUpdateCounter('nb-step-oppsummary');
     setTimeout(() => {
-      document.getElementById('nb-step-challenges').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.getElementById('nb-step-oppsummary').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }, 60);
   }
 
@@ -1590,12 +1656,12 @@
       b.disabled = true; b.style.opacity = '0.55'; b.style.cursor = 'not-allowed';
     });
     switchTab('messages');
-    ['nb-step-challenges', 'nb-step-challenge-confirm'].forEach(id => {
+    ['nb-step-slashcmd', 'nb-step-oppsummary'].forEach(id => {
       document.getElementById(id).classList.add('visible');
     });
-    nbUpdateCounter('nb-step-challenges');
+    nbUpdateCounter('nb-step-oppsummary');
     setTimeout(() => {
-      document.getElementById('nb-step-challenges').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.getElementById('nb-step-oppsummary').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }, 60);
   }
 
@@ -1667,10 +1733,10 @@
   }
 
   function nbHandleNextAction(btn) {
-    const choice = document.querySelector('input[name="next-action"]:checked');
+    const choice = document.querySelector('input[name="nb-next-action"]:checked');
     if (!choice) return;
     btn.closest('.bk-actions').querySelectorAll('button').forEach(b => { b.disabled = true; b.style.opacity = '0.55'; });
-    document.querySelectorAll('input[name="next-action"]').forEach(r => r.disabled = true);
+    document.querySelectorAll('input[name="nb-next-action"]').forEach(r => r.disabled = true);
     if (choice.value === 'approval') {
       const step = document.getElementById('nb-step-pick-scenario');
       step.classList.add('visible');
@@ -1714,13 +1780,9 @@
       nbSetHTML('nb-rts-justification', s.justification);
     }
     setTimeout(() => {
-      if (key === 'strategic') {
-        const ddGate = document.getElementById('nb-step-dealdesk-gate');
-        if (ddGate) { ddGate.classList.add('visible'); nbUpdateCounter('nb-step-dealdesk-gate'); }
-        setTimeout(() => ddGate && ddGate.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
-      } else {
-        showPOCheck();
-      }
+      const ddGate = document.getElementById('nb-step-dealdesk-gate');
+      if (ddGate) { ddGate.classList.add('visible'); nbUpdateCounter('nb-step-dealdesk-gate'); }
+      setTimeout(() => ddGate && ddGate.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
     }, 300);
   }
 
@@ -1736,6 +1798,13 @@
         approved.classList.add('visible');
         nbUpdateCounter('nb-step-dealdesk-approved');
         setTimeout(() => approved.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+        setTimeout(() => {
+          const endEl = document.getElementById('nb-flow02-end');
+          if (endEl) {
+            endEl.classList.add('visible');
+            setTimeout(() => endEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+          }
+        }, 800);
       }
     }, 2000);
   }
@@ -2119,6 +2188,13 @@
         nbUpdateCounter('nb-step-deck-done');
         setTimeout(() => done.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
       }
+      setTimeout(() => {
+        const next = document.getElementById('nb-step-deck-next');
+        if (!next) return;
+        next.classList.add('visible');
+        nbUpdateCounter('nb-step-deck-next');
+        setTimeout(() => next.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+      }, 900);
     }, 1400);
   }
 
@@ -2613,26 +2689,22 @@
 
   function switchFlow(flow) {
     if (activeFlow === flow) return;
+    activeFlow = flow;
     // Reset before switching
     restart();
-    activeFlow = flow;
     const wasCollapsed = document.body.classList.contains('panel-collapsed');
     document.body.className = 'show-flow-' + flow + (wasCollapsed ? ' panel-collapsed' : '');
-    const _bf01 = document.getElementById('btn-flow-01');
-    if (_bf01) _bf01.classList.toggle('active', flow === '01');
-    const _bf04 = document.getElementById('btn-flow-04');
-    if (_bf04) _bf04.classList.toggle('active', flow === '04');
-    const _bf02 = document.getElementById('btn-flow-02');
-    if (_bf02) _bf02.classList.toggle('active', flow === '02');
+    document.getElementById('btn-flow-01').classList.toggle('active', flow === '01');
+    document.getElementById('btn-flow-02').classList.toggle('active', flow === '02');
     const btnFlow03 = document.getElementById('btn-flow-03');
     if (btnFlow03) btnFlow03.classList.toggle('active', flow === '03');
     // Update step counter label for new flow
     if (flow === '01') {
       document.getElementById('stepLabel').textContent = 'Choose an opportunity';
-    } else if (flow === '03') {
+    } else if (flow === '02') {
       document.getElementById('stepLabel').textContent = 'Choose an opportunity';
       document.getElementById('stepCounter').textContent = '1';
-    } else {
+    } else if (flow === '03') {
       document.getElementById('stepLabel').textContent = 'Choose a renewal';
       document.getElementById('stepCounter').textContent = '1';
     }
@@ -2649,32 +2721,6 @@
     document.getElementById('stepLabel').textContent = ER_STEP_LABELS[idx].label;
   }
 
-  function ebUpdateCounter(id) {
-    const idx = EB_STEP_LABELS.findIndex(s => s.id === id);
-    if (idx < 0) return;
-    document.getElementById('stepCounter').textContent = idx + 1;
-    document.getElementById('stepLabel').textContent = EB_STEP_LABELS[idx].label;
-  }
-
-  function startEBFlow(btn) {
-    const hint = document.getElementById('hint-start-er');
-    if (hint) hint.style.display = 'none';
-    const row = document.getElementById('row-goodyear');
-    if (row) row.classList.add('highlight');
-    btn.disabled = true;
-    switchTab('messages');
-    ['eb-step-divider', 'eb-step-signal', 'eb-step-footprint'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) { el.classList.add('visible'); el.style.display = 'block'; }
-    });
-    ebUpdateCounter('eb-step-footprint');
-    updatePanel('eb-step-footprint');
-    setTimeout(() => {
-      const el = document.getElementById('eb-step-footprint');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }, 60);
-  }
-
   function startRenewalFlow(btn) {
     document.getElementById('hint-start-er').style.display = 'none';
     document.getElementById('row-goodyear').classList.add('highlight');
@@ -2682,26 +2728,22 @@
     // Switch to Messages tab.
     switchTab('messages');
     ['step-er-divider', 'step-er-oppconfirm'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('visible');
+      document.getElementById(id).classList.add('visible');
     });
     erUpdateCounter('step-er-oppconfirm');
     setTimeout(() => {
-      const el = document.getElementById('step-er-oppconfirm');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.getElementById('step-er-oppconfirm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }, 60);
   }
 
   function erShowContractPicker() {
     document.getElementById('er-contract-picker').style.display = 'block';
-    const _eccb = document.getElementById('er-change-contract-btn');
-    if (_eccb) _eccb.style.display = 'none';
+    document.getElementById('er-change-contract-btn').style.display = 'none';
   }
 
   function erHideContractPicker() {
     document.getElementById('er-contract-picker').style.display = 'none';
-    const _eccb = document.getElementById('er-change-contract-btn');
-    if (_eccb) _eccb.style.display = 'inline';
+    document.getElementById('er-change-contract-btn').style.display = 'inline';
   }
 
   function erSwitchContract(value) {
@@ -2802,8 +2844,10 @@
   }
 
   function erUseBillingEmail(btn) {
-    btn.closest('.bk-actions').querySelectorAll('button').forEach(b => b.disabled = true);
+    document.getElementById('er-billing-choice-actions').style.display = 'none';
     document.getElementById('er-billing-from-email').style.display = 'block';
+    const confirmActions = document.getElementById('er-billing-confirm-actions');
+    if (confirmActions) confirmActions.style.display = 'flex';
     setTimeout(() => {
       document.getElementById('er-billing-from-email').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }, 60);
@@ -2866,8 +2910,11 @@
   function erConfirmBilling(btn) {
     btn.closest('.bk-actions').querySelectorAll('button').forEach(b => b.disabled = true);
     document.getElementById('er-billing-from-email').style.display = 'none';
+    const confirmActions = document.getElementById('er-billing-confirm-actions');
+    if (confirmActions) confirmActions.style.display = 'none';
     document.getElementById('er-billing-confirmed').style.display = 'block';
     document.getElementById('step-er-billing-proceed').classList.add('visible');
+    erUpdateCounter('step-er-billing-proceed');
     setTimeout(() => {
       document.getElementById('step-er-billing-proceed').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }, 60);
@@ -2959,6 +3006,13 @@
       setTimeout(() => {
         document.getElementById('step-er-org62').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }, 60);
+      setTimeout(() => {
+        const endEl = document.getElementById('er-flow03-end');
+        if (endEl) {
+          endEl.classList.add('visible');
+          setTimeout(() => endEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+        }
+      }, 800);
     }, 1800);
   }
 
@@ -3200,29 +3254,21 @@
   } else if (urlFlow === '03') {
     activeFlow = '';
     switchFlow('03');
-  } else if (urlFlow === '04') {
-    // slackbot.js handles flow 04 startup — leave activeFlow unset so its
-    // switchFlow('04') call is not blocked by the activeFlow === flow guard.
-    document.body.className = 'show-flow-04';
-    switchTab('home');
   } else {
     // Flow 01 default — initialize directly; calling switchFlow would
     // trigger restart() (a no-op reset) and risk a throw before body class is set.
     document.body.className = 'show-flow-01';
     activeFlow = '01';
     switchTab('home');
-    const btnFlow01Init = document.getElementById('btn-flow-01');
-    if (btnFlow01Init) btnFlow01Init.classList.add('active');
-    const btnFlow02Init = document.getElementById('btn-flow-02');
-    if (btnFlow02Init) btnFlow02Init.classList.remove('active');
+    document.getElementById('btn-flow-01').classList.add('active');
+    document.getElementById('btn-flow-02').classList.remove('active');
     const btnFlow03Init = document.getElementById('btn-flow-03');
     if (btnFlow03Init) btnFlow03Init.classList.remove('active');
     document.getElementById('stepLabel').textContent = 'Choose an opportunity';
   }
 
-  // Hide intro modal for all non-Flow-01 flows (inline script in <head> handles this
-  // before paint; this is a belt-and-suspenders fallback).
-  if (urlFlow && urlFlow !== '01') {
+  // Skip intro modal when arriving from the landing page flow selector
+  if (sessionStorage.getItem('from_landing') === '1') {
     const overlay = document.getElementById('intro-overlay');
     if (overlay) overlay.classList.add('hidden');
   }
@@ -3360,11 +3406,7 @@
   // ═══════════════════════════════════════════════════════════
 
 
-  var FLOW_NAMES = { '01': 'Flow 01 · New Business (Agent)', '02': 'Flow 03 · Existing Business', '03': 'Flow 02 · New Business (Slackbot)', '04': 'Flow 02 · Slackbot' };
-
-  // Declared here so updatePanel and dpBack can both reference them safely
-  let _stepHistory = [];
-  let _currentDpStep = 'step-home';
+  var FLOW_NAMES = { '01': 'Flow 01 · New Business', '02': 'Flow 02 · Add On', '03': 'Flow 03 · Early Renewal' };
 
   function updatePanel(stepId) {
     const d = PHASE_DATA[stepId];
@@ -3445,9 +3487,7 @@
     }
 
     // Update step counter for the previous step
-    if (prev.startsWith('eb-step-') || prev === 'step-home-er') {
-      ebUpdateCounter(prev);
-    } else if (prev.startsWith('step-er-')) {
+    if (prev.startsWith('step-er-') || prev === 'step-home-er') {
       erUpdateCounter(prev);
     } else {
       updateCounter(prev);
@@ -3474,6 +3514,8 @@
     // Scroll to the restored step
     if (prevEl) prevEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
+
+  let _currentDpStep = 'step-home';
 
   function dpClickBtn(el) {
     if (!el) return;
@@ -3540,6 +3582,25 @@
     }, 600);
   }
 
+  function dpNextNbNextAction() {
+    const deckRadio = document.querySelector('input[name="nb-next-action"][value="deck"]');
+    if (deckRadio && !deckRadio.disabled) deckRadio.checked = true;
+    setTimeout(() => {
+      dpClickBtn(document.getElementById('nb-btn-next-action-continue'));
+    }, 300);
+  }
+
+  function dpLaunchNewBusiness() {
+    openOppPanel(null);
+    setTimeout(function() {
+      dpClickBtn(document.getElementById('btn-opp-panel-prepare'));
+    }, 600);
+  }
+
+  function dpRestart() {
+    restart();
+  }
+
   function dpNext() {
     const d = PHASE_DATA[_currentDpStep];
     if (d && d.nextFn && typeof window[d.nextFn] === 'function') {
@@ -3581,18 +3642,12 @@
     _origNbUpdateCounter(id);
     updatePanel(id);
   };
-  const _origEbUpdateCounter = ebUpdateCounter;
-  ebUpdateCounter = function(id) {
-    _origEbUpdateCounter(id);
-    updatePanel(id);
-  };
 
-  // Init panel on load — use the correct home step for the active flow
-  // (flow 04 is handled entirely by slackbot.js after main.js runs)
+  // Init panel on load — pick the home step for whichever flow launched
   if (activeFlow === '02') {
-    updatePanel('step-home-er');
-  } else if (activeFlow === '03') {
     updatePanel('nb-step-home');
-  } else if (activeFlow === '01' || !activeFlow) {
+  } else if (activeFlow === '03') {
+    updatePanel('step-home-er');
+  } else {
     updatePanel('step-home');
   }

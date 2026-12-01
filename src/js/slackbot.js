@@ -102,7 +102,7 @@
         <p>I can research accounts, build pricing scenarios, and create quotes — all from here.</p>
         <div class="sb-chips">
           ${chips.map(c => `
-            <button class="sb-chip${c.featured ? ' featured' : ''}" id="${c.id}" ${c.featured ? 'onclick="sbAskProposal()"' : 'onclick="sbChipNotInDemo(this)"'}>
+            <button class="sb-chip${c.featured ? ' featured' : ''}" id="${c.id}" ${c.featured ? 'onclick="sbAskProposal()" style="animation:proposalPulse 1.5s ease-in-out infinite;"' : 'onclick="sbChipNotInDemo(this)"'}>
               <span class="sb-chip-ico">${c.ico}</span><span><b>${esc(c.title)}</b><small>${esc(c.sub)}</small></span>
             </button>`).join('')}
         </div>
@@ -144,7 +144,7 @@
           <div class="sb-chal-fit">→ A 36-month commitment protects against displacement at renewal</div>
         </div>
         <div class="sb-actions">
-          <button class="btn primary" id="sb-btn-build-scenarios" onclick="sbBuildScenarios(this)">Build pricing scenarios →</button>
+          <button class="btn primary" id="sb-btn-build-scenarios" onclick="sbBuildScenarios(this)" style="animation:proposalPulse 1.5s ease-in-out infinite;">Build pricing scenarios →</button>
           <button class="btn ghost" onclick="sbNotInDemo(this)">Add context</button>
         </div>
       </div>`);
@@ -163,7 +163,7 @@
           <span class="sb-pill">Win ${esc(s.winRate)}</span>
         </div>
         <div class="sb-scn-actions">
-          <button class="btn ghost" onclick="sbOpenScenario('${s.id}')">Details</button>
+          <button class="btn ghost" onclick="sbOpenScenario('${s.id}')"${s.isRecommended ? ' style="animation:proposalPulse 1.5s ease-in-out infinite;"' : ''}>Details</button>
           <button class="btn primary" id="sb-select-${s.id}" onclick="sbSelectScenario('${s.id}', this)">Select</button>
         </div>
       </div>`;
@@ -326,7 +326,7 @@
       <div class="sb-scn-pills"><span class="sb-pill">${esc(s.approvalLabel.replace(/^[✓⚠]\s*/, ''))}</span><span class="sb-pill">Win ${esc(s.winRate)}</span><span class="sb-pill">${esc(s.simDelta)}</span><span class="sb-pill">${esc(s.acvDisplay)}</span></div>`;
     const selectBtn = $('sb-select-' + id);
     $('sb-canvas-foot').innerHTML = selectBtn && !selectBtn.disabled
-      ? `<button class="btn ghost" onclick="sbCloseCanvas()">Close</button><button class="btn primary" onclick="sbCloseCanvas(); sbSelectScenario('${id}', document.getElementById('sb-select-${id}'))">Select this scenario</button>`
+      ? `<button class="btn ghost" onclick="sbCloseCanvas()">Close</button><button class="btn primary" style="animation:proposalPulse 1.5s ease-in-out infinite;" onclick="sbCloseCanvas(); sbSelectScenario('${id}', document.getElementById('sb-select-${id}'))">Select this scenario</button>`
       : `<button class="btn ghost" onclick="sbCloseCanvas()">Close</button>`;
     $('sb-canvas').classList.add('open');
   }
@@ -352,7 +352,7 @@
         <p>Good choice — <b>${esc(s.name)}</b> at <b>${esc(s.totalPrice)}</b>. ${approvalLine}</p>
         <p>What do you want to do next?</p>
         <div class="sb-actions">
-          <button class="btn primary" id="sb-btn-deck" onclick="sbGenerateDeck(this)">Generate proposal deck</button>
+          <button class="btn primary" id="sb-btn-deck" onclick="sbGenerateDeck(this)" style="animation:proposalPulse 1.5s ease-in-out infinite;">Generate proposal deck</button>
           <button class="btn ghost" id="sb-btn-approval-direct" onclick="sbStartApproval(this)">Submit for approval</button>
           <button class="btn ghost" id="sb-btn-share" onclick="sbShareManager(this)">Share with Alex for feedback</button>
         </div>`));
@@ -388,7 +388,7 @@
           </div>
           <div class="sb-actions">
             <button class="btn ghost" onclick="openDeckViewer('')">Open deck →</button>
-            <button class="btn primary" id="sb-btn-submit-approval" onclick="sbStartApproval(this)">Submit for approval →</button>
+            <button class="btn primary" id="sb-btn-submit-approval" onclick="sbStartApproval(this)" style="animation:proposalPulse 1.5s ease-in-out infinite;">Submit for approval →</button>
           </div>
         </div>`));
     reveal('sb-step-ask-deck', { silent: true });
@@ -415,7 +415,7 @@
           </div>
         </div>
         <div class="sb-actions">
-          <button class="btn primary" id="sb-btn-send-approval" onclick="sbSendApproval(this)">${auto ? 'Confirm →' : 'Send for approval →'}</button>
+          <button class="btn primary" id="sb-btn-send-approval" onclick="sbSendApproval(this)" style="animation:proposalPulse 1.5s ease-in-out infinite;">${auto ? 'Confirm →' : 'Send for approval →'}</button>
         </div>`));
     reveal('sb-step-ask-approval', { silent: true });
     later(350, () => reveal('sb-step-approval'));
@@ -441,7 +441,7 @@
       </div>
       <p style="margin-top:10px;">Want me to create the quote in Org 62 with these line items?</p>
       <div class="sb-actions">
-        <button class="btn primary" id="sb-btn-create-quote" onclick="sbCreateQuote(this)">Create quote in Org 62 →</button>
+        <button class="btn primary" id="sb-btn-create-quote" onclick="sbCreateQuote(this)" style="animation:proposalPulse 1.5s ease-in-out infinite;">Create quote in Org 62 →</button>
       </div>`));
     later(1600, () => reveal('sb-step-approved'));
   }
@@ -473,9 +473,25 @@
             <button class="btn ghost" onclick="sbNotInDemo(this)">Open in Org 62 ↗</button>
             <button class="btn ghost" onclick="sbNotInDemo(this)">Draft email to Maria</button>
           </div>
+          <div id="sb-flow-end" style="display:none;margin-top:20px;padding:16px 20px;background:#FFFBE6;border:1.5px solid #F0E080;border-radius:8px;display:none;align-items:flex-start;gap:12px;">
+            <span style="font-size:20px;flex-shrink:0;">🏁</span>
+            <div>
+              <div style="font-weight:700;font-size:14px;color:#6B4A00;margin-bottom:4px;">Flow 04 complete</div>
+              <div style="font-size:13px;color:#7A5500;line-height:1.5;">Jordan went from "what's urgent?" to a published Org 62 quote — in one Slackbot conversation, without opening another app.</div>
+            </div>
+          </div>
         </div>`));
     reveal('sb-step-ask-quote', { silent: true });
-    later(300, () => { reveal('sb-step-quote', { silent: true }); think('sb-quote', () => track('sb-step-quote')); });
+    later(300, () => {
+      reveal('sb-step-quote', { silent: true });
+      think('sb-quote', () => {
+        track('sb-step-quote');
+        later(400, () => {
+          const el = document.getElementById('sb-flow-end');
+          if (el) { el.style.display = 'flex'; el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        });
+      });
+    });
   }
 
   function sbSend() {
@@ -514,7 +530,8 @@
   }
 
   // ── Hooks into main.js ─────────────────────────────────
-  FLOW_NAMES[FLOW] = 'Flow 02 · Slackbot';
+  window.FLOW_NAMES = window.FLOW_NAMES || {};
+  FLOW_NAMES[FLOW] = 'Flow 04 · Slackbot';
 
   const _restart = restart;
   restart = function () {

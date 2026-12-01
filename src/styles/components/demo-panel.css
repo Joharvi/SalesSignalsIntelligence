@@ -267,6 +267,14 @@
     color: #1E1523;
   }
   .dp-btn-next:hover { background: #F0E6F6; }
+  .dp-btn-restart {
+    flex: 0 0 auto;
+    padding: 9px 12px;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.6);
+    font-size: 16px;
+  }
+  .dp-btn-restart:hover { background: rgba(255,255,255,0.18); color: #fff; }
   /* Expand pill — visible only when panel is collapsed */
   .dp-expand-pill {
     display: none;
