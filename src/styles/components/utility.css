@@ -1,0 +1,161 @@
+/* ---------- Composer ---------- */
+
+  /* Composer */
+  .composer { display: block; border-top: 1px solid var(--slack-hairline); padding: 8px 20px 12px; flex-shrink: 0; }
+  .composer-wrap {
+    border: 1px solid rgba(94,93,96,.13); border-radius: 8px;
+    overflow: hidden; background: #fff;
+  }
+  .composer-fmt {
+    background: #f8f8f8; height: 38px;
+    display: flex; align-items: center; gap: 2px;
+    padding: 6px 8px 4px;
+  }
+  .cfmt-btn {
+    all: unset; width: 28px; height: 28px; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: default; color: #616061; font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .cfmt-btn svg { width: 18px; height: 18px; display: block; }
+  .cfmt-div { width: 1px; height: 20px; background: rgba(29,28,29,.15); flex-shrink: 0; margin: 0 3px; }
+  .composer-input { padding: 9px 12px 7px; }
+  .composer-placeholder { font-size: 15px; color: #77757a; line-height: 22px; }
+  .composer-actions {
+    height: 40px; display: flex; align-items: center;
+    justify-content: space-between; padding: 4px 6px 4px 8px;
+  }
+  .composer-actions-left { display: flex; align-items: center; gap: 2px; }
+  .cfmt-btn-plus {
+    all: unset; width: 28px; height: 28px; border-radius: 4px;
+    border: 1.5px solid rgba(29,28,29,.22);
+    display: flex; align-items: center; justify-content: center;
+    cursor: default; color: #616061; flex-shrink: 0;
+  }
+  .cfmt-btn-plus svg { width: 16px; height: 16px; display: block; }
+  .composer-send {
+    display: flex; align-items: center; height: 28px;
+    border: 1.5px solid rgba(29,28,29,.22); border-radius: 4px; overflow: hidden;
+  }
+  .composer-send-btn {
+    all: unset; display: flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; cursor: default; color: #616061;
+  }
+  .composer-send-btn svg { width: 18px; height: 18px; display: block; }
+  .composer-send-sep { width: 1px; height: 20px; background: rgba(29,28,29,.15); }
+  .composer-send-caret {
+    all: unset; display: flex; align-items: center; justify-content: center;
+    width: 22px; height: 28px; cursor: default; color: #616061;
+  }
+  .composer-send-caret svg { width: 16px; height: 16px; display: block; }
+
+  /* Warning banner */
+  .banner {
+    background: #FFF6E6; border: 1px solid #F1D28A; color: #6B4A00;
+    padding: 8px 12px; margin: 8px 16px;
+    border-radius: 4px; font-size: 13px;
+  }
+  .banner b { color: #6B4A00; }
+
+  /* Utility */
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { font-size: 12px; padding: 2px 8px; border-radius: 12px; background: #F1F1F1; color: #444; }
+  a { color: var(--slack-text-link); text-decoration: none; }
+  /*a:hover { text-decoration: underline; }*/
+
+  /* App Home preview strip */
+  .app-home-preview { background: #FAFAFA; padding: 12px 20px; }
+  .app-home-preview tr.highlight { background: #FFF8E4; }
+
+
+/* ---------- Flow switcher + pills + split-table ---------- */
+
+  /* ── Flow switcher ── */
+  .flow-switcher {
+    display: flex; flex-direction: column; gap: 4px;
+    background: #fff; border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    padding: 3px;
+  }
+  .flow-switcher button {
+    font-family: inherit; font-size: 12px; font-weight: 700;
+    padding: 4px 14px; border-radius: 16px; border: none;
+    cursor: pointer; color: var(--slack-text-muted); background: transparent;
+    transition: background 0.15s, color 0.15s;
+  }
+  .flow-switcher button.active {
+    background: var(--slack-aubergine); color: #fff;
+  }
+
+  /* ── Early renewal pills ── */
+  .pill { display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 10px; }
+  .pill.renewal  { background: #E8F4FF; color: #0B5085; }
+  .pill.credit   { background: #FFF4DE; color: #8A5A00; }
+  .pill.warning  { background: #FFF4DE; color: #8A5A00; }
+  .pill.pending  { background: #FFF4DE; color: #8A5A00; }
+
+  /* ── Credit split table ── */
+  .split-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .split-table th { text-align: left; padding: 6px 10px; background: #F8F8F8; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing:.03em; color: var(--slack-text-muted); border-bottom: 1px solid var(--slack-hairline); }
+  .split-table td { padding: 8px 10px; border-bottom: 1px solid var(--slack-hairline); vertical-align: top; font-size: 12px; }
+  .split-table td.num { text-align: right; white-space: nowrap; }
+  .split-table td.credit-line { color: #A11224; font-weight: 700; }
+  .split-table td.new-line    { color: #007A5A; font-weight: 700; }
+  .split-table tfoot td { background: #FAFAFA; font-weight: 700; border-top: 2px solid var(--slack-border); font-size: 13px; }
+  .split-table .row-label { display: block; font-size: 10px; color: var(--slack-text-muted); margin-top: 1px; font-weight: 400; }
+
+  /* ── Flow visibility ── */
+  .flow-01 { display: none; }
+  .flow-02 { display: none; }
+  .flow-03 { display: none; }
+  body.show-flow-01 .flow-01 { display: block; }
+  body.show-flow-02 .flow-02 { display: block; }
+  body.show-flow-03 .flow-03 { display: block; }
+  .banner.info { background: #F0F7FE; border-color: #ACD4F5; color: #0B5085; }
+  @keyframes proposalPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(0,122,90,.55); }
+    70%  { box-shadow: 0 0 0 10px rgba(0,122,90,0); }
+    100% { box-shadow: 0 0 0 0 rgba(0,122,90,0); }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 2px 0 8px rgba(0,0,0,0.25), 0 0 0 0 rgba(196,121,227,0.55); transform: translateY(-50%) scale(1); }
+    50%       { box-shadow: 2px 0 8px rgba(0,0,0,0.25), 0 0 0 7px rgba(196,121,227,0); transform: translateY(-50%) scale(1.05); }
+  }
+  #btn-generate-deck,
+  #label-next-action-deck,
+  #label-pick-scenario-recommended,
+  #label-deck-next-approval,
+  #btn-billing-enter-manually,
+  #btn-open-billing-form,
+  #btn-save-billing,
+  #btn-proceed-to-terms,
+  #label-chk-quote-terms,
+  #btn-confirm-terms,
+  #btn-publish-org62,
+  #btn-submit-dd,
+  #btn-dd-wait-what,
+  #label-dd-wait-notify,
+  #btn-dd-wait-submit,
+  #notif-dd-link,
+  #btn-notif-accept,
+  #btn-dd-accept-suggestion,
+  #btn-dd-nudge-send,
+  #btn-dd-proceed-quote,
+  #btn-url-submit,
+  #btn-pov-add-context,
+  #btn-pov-context-submit,
+  #btn-pov-generate,
+  #btn-pov-context-submit2,
+  #btn-consumption-continue,
+  #opt-addon-label,
+  #btn-submit-challenges,
+  #btn-yes-scenarios,
+  #btn-build-scenarios,
+  #btn-edit-recommended,
+  #btn-next-action-continue,
+  .intro-btn-start {
+    animation: proposalPulse 1.6s ease-out infinite;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     Demo Panel — guided tour card

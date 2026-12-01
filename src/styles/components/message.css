@@ -1,0 +1,115 @@
+/* ---------- Conversation feed ---------- */
+
+  .conversation {
+    overflow-y: auto;
+    padding: 12px 0 24px;
+  }
+  .msg {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    padding: 8px 20px;
+    gap: 4px;
+  }
+  .msg:hover { background: #F8F8F8; }
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 6px;
+    display: grid; place-items: center;
+    font-weight: 800; color: #fff;
+    font-size: 15px;
+  }
+  .avatar.app {
+    background: #fff;
+    background-image: url("../../../assets/icons/signals-logo.png");
+    background-size: cover;
+    background-position: center;
+    color: transparent;
+    font-size: 0;
+  }
+  .avatar.jordan { background: #E8912D; }
+  .avatar.dealdesk { background: #007A5A; }
+  .avatar.system { background: #555; }
+  .msg .meta {
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .msg .username { font-weight: 900; font-size: 15px; }
+  .msg .app-tag {
+    background: #ECECEC; color: #444;
+    font-size: 10px; font-weight: 700;
+    padding: 1px 4px; border-radius: 3px; letter-spacing: 0.02em;
+  }
+  .msg .ts { font-size: 12px; color: var(--slack-text-muted); }
+  .msg .body { padding-right: 20px; }
+
+/* ---------- Block Kit card + buttons ---------- */
+
+  /* Block Kit style card */
+  .bk-card {
+    border: 1px solid var(--card-border);
+    background: #fff;
+    max-width: 720px;
+  }
+  .bk-card.attn { border-left-color: var(--slack-yellow); }
+  .bk-card.ok { border-left-color: var(--slack-green); }
+  .bk-card.new { border-left-color: var(--slack-purple-accent); }
+  .bk-card.info { border-left-color: var(--slack-active); }
+  .cell-top { font-size: 11px; color: var(--slack-text); margin-top: 2px; }
+  .cell-sub { font-size: 11px; color: var(--slack-text-muted); }
+  .opt-list { display: flex; flex-direction: column; }
+  .opt-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; background: #fff; cursor: pointer; }
+  .opt-list .opt-row:not(:last-child) { border-bottom: 1px solid var(--slack-hairline); }
+  .opt-row.opt-disabled { cursor: not-allowed; opacity: 0.4; }
+  .opt-cb { margin-top: 2px; width: 16px; height: 16px; accent-color: #007A5A; cursor: pointer; flex-shrink: 0; }
+  .opt-disabled .opt-cb { cursor: not-allowed; }
+  .opt-title { font-size: 13px; font-weight: 700; color: var(--slack-text); }
+  .opt-desc { font-size: 11px; color: var(--slack-text-muted); margin-top: 2px; }
+  .opt-link { font-size: 11px; color: var(--slack-text-link); margin-top: 3px; font-weight: 600; }
+  .bk-header {
+    padding: 12px 16px 4px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .bk-title { font-weight: 900; font-size: 15px; }
+  .bk-section { padding: 8px 16px; }
+  .bk-section.table-section { padding: 2px; }
+  .bk-section p { margin: 0 0 6px 0; }
+  .bk-fields {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px;
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  .bk-fields .label { font-weight: 700; color: var(--slack-text); }
+  .bk-fields .value { color: var(--slack-text-muted); }
+  .bk-divider { border-top: 1px solid var(--slack-hairline); margin: 4px 0; }
+  .bk-border { border: 1px solid var(--bk-border-color); }
+  .bk-icon { width: 16px; height: 16px; flex-shrink: 0; }
+  .cell-icon svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 4px;}
+  .bk-actions {
+    display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 16px 4px;
+  }
+  .btn {
+    height: 28px;
+    padding: 0 12px;
+    border: 1px solid var(--slack-border-strong);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--slack-text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background .08s, box-shadow .08s;
+  }
+  .btn:hover:not(:disabled) { background: var(--slack-hover); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .btn.primary { background: var(--slack-green); border-color: var(--slack-green); color: #fff; }
+  .btn.primary:hover:not(:disabled) { background: var(--slack-green-hover); box-shadow: none; }
+  .btn.danger { background: #fff; border-color: var(--slack-border-strong); color: var(--slack-red); }
+  .btn.blue { background: var(--slack-active); color: #fff; border-color: var(--slack-active); }
+  .btn.blue:hover:not(:disabled) { background: #0B5085; box-shadow: none; }
+  .btn.ghost { background: #fff; border-color: var(--slack-border); }
+  .btn.secondary { background: #fff; border-color: rgba(29,28,29,.28); color: var(--slack-text); }
+  .btn.secondary:hover:not(:disabled) { background: #F8F8F8; box-shadow: 0 1px 3px rgba(0,0,0,.08); }

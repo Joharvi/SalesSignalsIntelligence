@@ -1,0 +1,42 @@
+/* ============================================================
+   main.css — import order matters; do not reorder
+   ============================================================ */
+
+/* 1. Design tokens (CSS custom properties) */
+@import "./tokens.css";
+
+/* 2. Global reset + body */
+@import "./base.css";
+
+/* 3. Slack chrome: shell, topbar, rail, sidebar, main grid */
+@import "./components/layout.css";
+
+/* 4. Channel header + tab bar */
+@import "./components/channel.css";
+
+/* 5. Conversation feed, messages, Block Kit cards, buttons */
+@import "./components/message.css";
+
+/* 6. Pricing scenarios, SKU tables, calibration, POV cards */
+@import "./components/scenario.css";
+
+/* 7. All modals and slide-in panels */
+@import "./components/modal.css";
+
+/* 8. Opportunity + compare tables */
+@import "./components/table.css";
+
+/* 9. Composer, banner, chips, flow switcher, pills */
+@import "./components/utility.css";
+
+/* 10. Demo guide panel + step-visibility animations */
+@import "./components/demo-panel.css";
+
+/* 11. Intro overlay + modal */
+@import "./components/intro.css";
+
+/* 12. Proposal deck PDF viewer */
+@import "./components/deck-viewer.css";
+
+/* 13. Flow 04 full-screen Slackbot */
+@import "./components/slackbot.css";

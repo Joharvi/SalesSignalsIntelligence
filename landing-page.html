@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strategic Sales Intelligence — Prototype Index</title>
+  <link rel="stylesheet" href="src/styles/tokens.css" />
+  <link rel="stylesheet" href="src/styles/landing.css" />
+  <script src="data/flows.js"></script>
+</head>
+<body>
+
+<!-- ── Header ────────────────────────────────────────────── -->
+<div class="header">
+  <img class="sf-logo"
+       src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Salesforce.com_logo.svg"
+       alt="Salesforce" />
+  <div class="eyebrow" id="lp-eyebrow"></div>
+  <h1 id="lp-title"></h1>
+</div>
+
+<!-- ── Team: Idea ────────────────────────────────────────── -->
+<div class="team-section">
+  <div class="team-label">Idea and Domain Knowledge:</div>
+  <div class="team" id="team-idea"></div>
+</div>
+
+<!-- ── Team: Validated ───────────────────────────────────── -->
+<div class="team-section">
+  <div class="team-label">
+    Prototype Validated by:
+    <a id="lp-feedback-link" href="#" target="_blank" class="feedback-link">📓 User Feedback (Notebook) ↗</a>
+  </div>
+  <div class="team" id="team-validated"></div>
+</div>
+
+<!-- ── Team: Design ──────────────────────────────────────── -->
+<div class="team-section">
+  <div class="team-label">Concept and Design by:</div>
+  <div class="team" id="team-design"></div>
+</div>
+
+<!-- ── Comparison writeup ────────────────────────────────── -->
+<div class="writeup">
+  <div class="comparison">
+    <div class="comparison-col" id="comparison-today"></div>
+    <div class="comparison-col new-col" id="comparison-new"></div>
+  </div>
+</div>
+
+<!-- ── Flow grid ─────────────────────────────────────────── -->
+<div class="section-label">Prototype Flows</div>
+<div class="flow-grid" id="flow-grid"></div>
+
+<hr class="divider" />
+<div class="footer" id="lp-footer"></div>
+
+<!-- ── Flow selection modal ──────────────────────────────── -->
+<div class="modal-overlay" id="flow-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <button class="modal-close" id="modal-close-btn" aria-label="Close">✕</button>
+    <div class="modal-header">
+      <div class="modal-app-icon" id="modal-app-icon">
+        <img src="assets/icons/signals-logo.png" alt="" style="width:64px;height:64px;border-radius:14px;object-fit:cover;display:block;" />
+      </div>
+      <div class="modal-header-text">
+        <div class="modal-flow-number" id="modal-flow-number"></div>
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-tagline" id="modal-tagline"></div>
+      </div>
+    </div>
+    <div class="modal-desc" id="modal-desc"></div>
+    <div class="modal-phases-label">What you'll see</div>
+    <div class="modal-phases" id="modal-phases"></div>
+    <div class="modal-meta" id="modal-meta"></div>
+    <div class="modal-actions">
+      <a class="modal-btn-start" id="modal-start-btn" href="#">Start demo →</a>
+    </div>
+  </div>
+</div>
+
+<script src="src/js/landing-loader.js"></script>
+</body>
+</html>

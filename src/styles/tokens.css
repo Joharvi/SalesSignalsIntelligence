@@ -1,0 +1,29 @@
+  :root {
+    --slack-aubergine: #3F0E40;
+    --slack-aubergine-side: #4D1A4F;
+    --slack-aubergine-hover: #350D36;
+    --slack-purple-accent: #611F69;
+    --slack-active: #1264A3;
+    --slack-active-bg: rgba(18,100,163,0.08);
+    --slack-text: #1D1C1D;
+    --slack-text-muted: #616061;
+    --slack-text-link: #1264A3;
+    --slack-border: rgba(29,28,29,.13);
+    --slack-border-strong: rgba(29,28,29,.3);
+    --slack-hairline: rgba(29,28,29,.13);
+    --slack-bg: #FFFFFF;
+    --slack-sidebar-text: rgba(249,237,255,.78);
+    --slack-sidebar-text-active: #39063A;
+    --slack-sidebar-active-bg: #F9EDFF;
+    --slack-hover: #F8F8F8;
+    --slack-faint: #868686;
+    --slack-green: #007A5A;
+    --slack-green-hover: #148567;
+    --slack-yellow: #ECB22E;
+    --slack-red: #E01E5A;
+    --slack-input-bg: #F8F8F8;
+    --card-border: rgba(29,28,29,.13);
+    --shadow-card: 0 1px 2px rgba(0,0,0,0.06);
+    --aub-side: #4D1A4F;
+    --bk-border-color: rgba(94,93,96,0.13);
+  }

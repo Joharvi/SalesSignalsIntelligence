@@ -1,0 +1,480 @@
+/* ============================================================
+   landing.css — styles for landing-page.html
+   Requires tokens.css to be loaded first.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f4f5f7;
+  color: var(--slack-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 24px 80px;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.sf-logo {
+  height: 28px;
+  width: auto;
+  margin: 0 auto 20px;
+  display: block;
+}
+.header .eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--slack-text-muted);
+  margin-bottom: 12px;
+}
+.header h1 {
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--slack-text);
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.header h1 span {
+  color: #fff;
+  background: var(--slack-aubergine-side);
+  border-radius: 6px;
+  padding: 0 8px;
+}
+
+/* ── Team sections ── */
+.team-section {
+  width: 100%;
+  max-width: 780px;
+  padding-top: 32px;
+  margin-bottom: 4px;
+  border-top: 1px solid #e0e0e0;
+}
+.team-section:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+.team-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--slack-text-muted);
+  margin-bottom: 12px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.team {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.team-member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 10px 16px 10px 10px;
+}
+.team-member img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.team-member .name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--slack-text);
+  line-height: 1.3;
+}
+.team-member .role {
+  font-size: 11px;
+  color: var(--slack-text-muted);
+}
+.feedback-link {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--slack-active);
+  text-decoration: none;
+  border: 1px solid var(--slack-active);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+/* ── Comparison writeup ── */
+.writeup {
+  width: 100%;
+  max-width: 780px;
+  margin: 48px 0 44px;
+}
+.comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 600px) {
+  .comparison { grid-template-columns: 1fr; }
+}
+.comparison-col {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.comparison-heading {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid;
+}
+.comparison-heading.today { color: var(--slack-text-muted); border-color: #e0e0e0; }
+.comparison-heading.new   { color: var(--slack-green);      border-color: var(--slack-green); }
+.comparison-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.comparison-col ul li {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #3d3d3d;
+  padding-left: 18px;
+  position: relative;
+}
+.comparison-col ul li::before {
+  content: '·';
+  position: absolute;
+  left: 4px;
+  color: #b0b0b0;
+  font-weight: 700;
+}
+.comparison-col.new-col ul li::before {
+  content: '✓';
+  color: var(--slack-green);
+  font-size: 11px;
+  top: 1px;
+}
+
+/* ── Section label ── */
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--slack-text-muted);
+  width: 100%;
+  max-width: 780px;
+  margin-bottom: 14px;
+}
+
+/* ── Flow grid ── */
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 780px;
+  margin-bottom: 48px;
+}
+.flow-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 24px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.flow-card:hover {
+  border-color: var(--slack-active);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+.flow-card.disabled {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
+}
+.flow-card .card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.flow-number {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--slack-text-muted);
+}
+.status-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+.status-pill.ready   { background: #1b6b3a22; color: #3ac669;  border: 1px solid #1b6b3a55; }
+.status-pill.wip     { background: #e8b33a22; color: #e8b33a;  border: 1px solid #e8b33a55; }
+.status-pill.planned { background: #7b7f8722; color: #7b7f87;  border: 1px solid #7b7f8744; }
+.flow-card h2 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--slack-text);
+  line-height: 1.3;
+}
+.flow-card .description {
+  font-size: 13px;
+  color: var(--slack-text-muted);
+  line-height: 1.5;
+}
+.flow-card .arrow {
+  font-size: 18px;
+  color: var(--slack-active);
+  margin-top: auto;
+  padding-top: 8px;
+  align-self: flex-end;
+}
+
+.flow-card .card-btns {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.flow-card .card-btn {
+  flex: 1;
+  text-align: center;
+  padding: 8px 0;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: .02em;
+}
+
+.flow-card .card-btn-primary {
+  background: #1a0a2e;
+  color: #fff;
+}
+
+.flow-card .card-btn-secondary {
+  background: #fff;
+  color: var(--slack-text);
+  border: 1px solid #e0e0e0;
+}
+
+/* ── Divider + Footer ── */
+.divider {
+  width: 100%;
+  max-width: 780px;
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 8px 0 40px;
+}
+.footer {
+  font-size: 11px;
+  color: #b0b0b0;
+  text-align: center;
+  margin-top: auto;
+}
+
+/* ── Flow selection modal ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.52);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  backdrop-filter: blur(2px);
+}
+.modal-overlay.open {
+  display: flex;
+}
+.modal-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 36px 36px 28px;
+  max-width: 680px;
+  width: 100%;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+  position: relative;
+  animation: modalIn 0.2s ease-out;
+  font-family: inherit;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+  border: none;
+  border-radius: 50%;
+  font-size: 13px;
+  color: #555;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+}
+.modal-close:hover { background: #e0e0e0; color: #1d1c1d; }
+/* Header: icon + title block */
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.modal-app-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--slack-purple-accent);
+}
+.modal-header-text { min-width: 0; }
+.modal-flow-number {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--slack-text-muted);
+  margin-bottom: 5px;
+}
+.modal-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1d1c1d;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.modal-tagline {
+  font-size: 13px;
+  color: #616061;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+.modal-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #1d1c1d;
+  margin-bottom: 20px;
+}
+.modal-phases-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--slack-text-muted);
+  margin-bottom: 10px;
+}
+/* Phases render as a horizontal grid of cards (injected by landing-loader.js as .modal-phase-row) */
+.modal-phases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.modal-phase-row {
+  border: 1px solid #E8E8E8;
+  border-radius: 10px;
+  padding: 12px 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.modal-phase-row:hover {
+  border-color: #D0B8F0;
+  box-shadow: 0 2px 8px rgba(97,31,105,0.08);
+  transform: translateY(-1px);
+}
+.modal-phase-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7C3AED;
+  line-height: 1.3;
+}
+.modal-phase-desc {
+  font-size: 13px;
+  color: #3D3C3C;
+  line-height: 1.5;
+}
+.modal-meta {
+  font-size: 12px;
+  color: var(--slack-text-muted);
+  margin-bottom: 22px;
+}
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+@keyframes landingPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(0,122,90,.55); }
+  70%  { box-shadow: 0 0 0 10px rgba(0,122,90,0); }
+  100% { box-shadow: 0 0 0 0 rgba(0,122,90,0); }
+}
+.modal-btn-start {
+  padding: 11px 24px;
+  border: none;
+  border-radius: 6px;
+  background: #007A5A;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+  display: inline-block;
+  white-space: nowrap;
+  animation: landingPulse 1.6s ease-out infinite;
+}
+.modal-btn-start:hover { background: #006B4F; }
+.modal-btn-start.coming-soon {
+  background: #e0e0e0;
+  color: var(--slack-text-muted);
+  cursor: default;
+  pointer-events: none;
+}

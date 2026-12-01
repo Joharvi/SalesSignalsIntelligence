@@ -1,0 +1,421 @@
+/* ---------- Scenario grid ---------- */
+
+  /* Scenario grid */
+  .scenarios {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    padding: 10px 16px 6px;
+  }
+  .scenario {
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 12px;
+    background: #FAFAFA;
+    position: relative;
+  }
+  .scenario.recommended { border: 2px solid var(--slack-active); background: #F0F7FE; }
+  .scenario .tag {
+    position: absolute; top: -10px; left: 10px;
+    background: var(--slack-active); color: #fff;
+    font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px;
+    letter-spacing: 0.03em; text-transform: uppercase;
+  }
+  .scenario h4 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+  }
+  .scenario .price {
+    font-size: 22px; font-weight: 900; margin: 2px 0;
+  }
+  .scenario .list {
+    text-decoration: line-through; color: var(--slack-text-muted); font-size: 12px;
+  }
+  .scenario .row {
+    display: flex; justify-content: space-between; font-size: 12px; margin: 3px 0;
+    color: var(--slack-text-muted);
+  }
+  .scenario .row b { color: var(--slack-text); }
+  .scenario .discount { color: var(--slack-green); font-weight: 700; }
+  .approval-pill {
+    display: inline-flex; align-items: center; font-size: 11px; font-weight: 700;
+    padding: 3px 9px; border-radius: 10px;
+  }
+  .approval-pill.auto { background: #E6F4EA; color: #1B6B3A; }
+  .approval-pill.mgr  { background: #FFF4DE; color: #8A5A00; }
+  .approval-pill.dd   { background: #FDECEC; color: #A11224; }
+  .approval-pill.vp   { background: #4B0F4C; color: #fff; }
+
+  .metric-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 600;
+    padding: 3px 9px; border-radius: 10px;
+    background: #F1F1F1; color: #444;
+    white-space: nowrap;
+  }
+  .metric-pill.positive { background: #E6F4EA; color: #1B6B3A; }
+  .metric-pill.warning  { background: #FFF4DE; color: #8A5A00; }
+  .metric-pill.negative { background: #FDECEC; color: #A11224; }
+
+  .win-bar {
+    height: 5px; background: #E1E1E1; border-radius: 3px; margin-top: 8px; position: relative;
+  }
+  .win-bar > span {
+    display: block; height: 100%; background: var(--slack-green); border-radius: 3px;
+  }
+
+  .scenario select, .scenario button.mini { font-size: 12px; }
+
+  /* SKU line grid inside a scenario */
+  .sku-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    margin: 8px 0 6px;
+    background: #fff;
+    border: 1px solid var(--slack-hairline);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .sku-grid th {
+    text-align: left;
+    font-weight: 700;
+    color: var(--slack-text-muted);
+    background: #F5F5F5;
+    padding: 4px 6px;
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .sku-grid td {
+    padding: 4px 6px;
+    border-top: 1px solid var(--slack-hairline);
+    vertical-align: top;
+    color: var(--slack-text);
+  }
+  .sku-grid td.qty, .sku-grid td.disc, .sku-grid th.qty, .sku-grid th.disc {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .sku-grid td.disc { color: var(--slack-green); font-weight: 700; }
+  .sku-grid td.disc.zero { color: var(--slack-text-muted); font-weight: 400; }
+  .sku-grid td.name { line-height: 1.2; }
+  .sku-grid td.name small {
+    display: block; color: var(--slack-text-muted); font-size: 10px;
+    font-family: ui-monospace, Menlo, monospace;
+  }
+
+  /* ---------- Vertical scenario stack ---------- */
+  .scenario-stack {
+    display: flex; flex-direction: row; gap: 14px;
+    margin-top: 8px;
+    overflow-x: auto;
+    align-items: flex-start;
+    padding-bottom: 8px;
+  }
+  .scenario-full {
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+    flex: 1 1 320px;
+    min-width: 300px;
+    max-width: 380px;
+  }
+  .scenario-full.recommended {
+    border: 2px solid var(--slack-active);
+    box-shadow: 0 2px 8px rgba(17,100,163,0.08);
+  }
+  /* Compact product list (replaces wide table in card view) */
+  .compact-products { font-size: 12px; }
+  .compact-product-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 5px 14px;
+    border-bottom: 1px solid var(--slack-hairline);
+    gap: 8px;
+  }
+  .compact-product-row.total-row {
+    background: #FAFAFA;
+    font-weight: 700;
+    border-bottom: none;
+  }
+  .compact-product-name { color: var(--slack-text); flex: 1; min-width: 0; }
+  .compact-product-name .sku-inline {
+    display: block; font-size: 10px; color: var(--slack-text-muted);
+    font-family: ui-monospace, Menlo, monospace;
+  }
+  .compact-product-amount { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .scenario-full-header {
+    padding: 12px 14px;
+    background: #FAFAFA;
+    display: flex; flex-direction: column; gap: 6px;
+    border-bottom: 1px solid var(--slack-hairline);
+  }
+  .scenario-full.recommended .scenario-full-header { background: #F0F7FE; }
+  .scenario-full-header h3 {
+    margin: 0; font-size: 14px;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .scenario-full-header .sub { font-size: 11px; color: var(--slack-text-muted); }
+  .scenario-full-header .totals { font-size: 12px; color: var(--slack-text-muted); margin-top: 4px; }
+  .scenario-full-header .totals .big {
+    font-size: 24px; font-weight: 900; color: var(--slack-text); line-height: 1.1; margin: 2px 0;
+  }
+  .scenario-full-tag {
+    background: var(--slack-active); color: #fff;
+    font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px;
+    letter-spacing: 0.03em; text-transform: uppercase;
+  }
+
+  .quote-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .quote-table th, .quote-table td {
+    text-align: left; padding: 8px 10px;
+    border-bottom: 1px solid var(--slack-hairline);
+    vertical-align: top;
+  }
+  .quote-table th {
+    font-weight: 700; color: var(--slack-text-muted);
+    background: #F8F8F8; font-size: 10.5px;
+    letter-spacing: 0.03em; text-transform: uppercase;
+  }
+  .quote-table td.num, .quote-table th.num { text-align: right; white-space: nowrap; }
+  .quote-table td.disc { color: var(--slack-green); font-weight: 700; }
+  .quote-table td.disc.zero { color: var(--slack-text-muted); font-weight: 400; }
+  .quote-table td .sku {
+    display: block; font-size: 10.5px; color: var(--slack-text-muted);
+    font-family: ui-monospace, Menlo, monospace; margin-top: 1px;
+  }
+  .quote-table tfoot td {
+    background: #FAFAFA; font-weight: 700; border-top: 1px solid var(--slack-border);
+  }
+
+  .scenario-full-footer {
+    padding: 8px 14px 10px;
+    display: flex; flex-direction: column; gap: 8px;
+    border-top: 1px solid var(--slack-hairline);
+    background: #FAFAFA;
+  }
+  .scenario-full.recommended .scenario-full-footer { background: #F7FBFF; }
+  .scenario-full.picked { outline: 3px solid var(--slack-green); outline-offset: -1px; }
+  .scenario-full-footer .metrics {
+    display: flex; flex-direction: column; gap: 4px;
+    font-size: 12px; color: var(--slack-text-muted);
+  }
+  .scenario-full-footer .metrics b { color: var(--slack-text); }
+  .fin-health-row {
+    display: flex; flex-direction: column; gap: 4px; padding: 7px 12px;
+    border-bottom: 1px solid var(--slack-hairline); font-size: 11.5px;
+  }
+  .fin-health-row .fin-top { display: flex; align-items: center; gap: 8px; }
+  .fin-health-row .fin-label { color: var(--slack-text-muted); white-space: nowrap; }
+  .fin-health-row .fin-badge {
+    background: #FFF8E1; border: 1px solid #F0C040; border-radius: 4px;
+    padding: 2px 7px; color: #7A4F00; font-weight: 600; white-space: nowrap;
+  }
+  .fin-health-row .fin-note {
+    color: #A11224; font-style: italic; font-size: 11px; line-height: 1.4;
+  }
+  .scenario-full-footer .card-actions {
+    display: flex; flex-direction: column; gap: 6px; padding-top: 4px; border-top: 1px solid var(--slack-hairline);
+  }
+  .scenario-full-footer .card-actions .btn {
+    width: 100%; justify-content: center; text-align: center;
+  }
+
+  /* Punchline */
+  .scenario-punchline {
+    font-size: 12px;
+    color: var(--slack-text-muted);
+    font-style: italic;
+    padding: 6px 14px 8px;
+  }
+
+  /* Intelligence block — TOP CHALLENGE / WHAT WE'RE SOLVING / SALES ANGLE */
+  .intel-block {
+    border-top: 1px solid var(--slack-hairline);
+    border-bottom: 1px solid var(--slack-hairline);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .intel-row {
+    padding: 7px 14px;
+    border-bottom: 1px solid var(--slack-hairline);
+  }
+  .intel-row:last-child { border-bottom: none; }
+  .intel-label {
+    font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .05em; color: var(--slack-text-muted); margin-bottom: 3px;
+  }
+  .intel-row.challenge .intel-label { color: #A11224; }
+  .intel-row.angle .intel-label { color: #0B5085; }
+  .intel-value { color: var(--slack-text); }
+
+/* ---------- Spiff row ---------- */
+
+  /* Spiff row */
+  .spiff-row {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 7px 14px;
+    border-top: 1px solid var(--slack-hairline);
+    font-size: 11px; color: var(--slack-text-muted);
+  }
+  .spiff-row .spiff-label {
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; font-size: 10px;
+    color: var(--slack-text-muted); flex-shrink: 0;
+  }
+  .spiff-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #FFF3CD; color: #7A5C00; border: 1px solid #E8B33A55;
+    border-radius: 4px; padding: 2px 7px; font-size: 11px; font-weight: 600;
+  }
+  .spiff-tag.eligible { background: #E6F4EA; color: #0b7764; border-color: #0b776455; }
+  .spiff-tag.ineligible { background: #f4f5f7; color: #888; border-color: #ccc; text-decoration: line-through; }
+
+/* ---------- Calibration badges ---------- */
+
+  /* --- Similar quote calibration badges --- */
+  .calib-badges {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    padding: 10px 16px 14px;
+  }
+  .calib-badge {
+    position: relative;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: #fff;
+    padding: 10px 12px;
+    width: 200px;
+    cursor: default;
+    transition: box-shadow 0.15s;
+  }
+  .calib-badge:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  .calib-badge.won  { border-top: 3px solid var(--slack-green); }
+  .calib-badge.lost { border-top: 3px solid var(--slack-red); }
+  .calib-source {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; margin-bottom: 5px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .calib-source.own-team   { color: #1164A3; }
+  .calib-source.other-team { color: #7B5EA7; }
+  .calib-source.catalog    { color: #007A5A; }
+  .calib-account {
+    font-size: 12px; font-weight: 700; color: var(--slack-text);
+    margin-bottom: 4px; line-height: 1.3;
+  }
+  .calib-meta {
+    font-size: 11px; color: var(--slack-text-muted);
+    display: flex; flex-wrap: wrap; gap: 3px 8px;
+    margin-bottom: 6px;
+  }
+  .calib-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+  .calib-pill {
+    font-size: 10px; font-weight: 700; padding: 2px 7px;
+    border-radius: 10px; white-space: nowrap;
+  }
+  .calib-pill.disc  { background: #E6F4EA; color: #1B6B3A; }
+  .calib-pill.term  { background: #F1F1F1; color: #444; }
+  .calib-pill.acv   { background: #EEF4FF; color: #1164A3; }
+  .calib-pill.won-pill  { background: #E6F4EA; color: #1B6B3A; }
+  .calib-pill.lost-pill { background: #FDECEC; color: #A11224; }
+  .calib-outcome {
+    font-size: 10px; font-weight: 700; margin-top: 6px;
+  }
+  .calib-outcome.won  { color: var(--slack-green); }
+  .calib-outcome.lost { color: var(--slack-red); }
+  .calib-context {
+    font-size: 11px; color: var(--slack-text-muted);
+    line-height: 1.4; margin-top: 5px;
+  }
+
+/* ---------- Add-SKU row ---------- */
+
+  /* --- Add SKU row --- */
+  .add-sku-row { display: none; background: #F8F8F8; border-top: 1px dashed var(--slack-border); }
+  .add-sku-row.visible { display: table-row; }
+  .add-sku-row td { padding: 6px 8px; vertical-align: middle; }
+  .add-sku-row input[type="text"],
+  .add-sku-row input[type="number"] {
+    width: 100%; border: 1px solid var(--slack-border); border-radius: 4px;
+    padding: 4px 6px; font-family: inherit; font-size: 12px;
+    background: #fff;
+  }
+  .add-sku-row input[type="number"] { text-align: right; }
+  .btn-add-sku {
+    font-family: inherit; font-size: 12px; font-weight: 700;
+    padding: 4px 10px; border-radius: 4px;
+    border: 1px dashed var(--slack-active); background: #fff;
+    color: var(--slack-active); cursor: pointer; margin: 6px 0 2px;
+  }
+  .btn-add-sku:hover { background: var(--slack-active-bg); }
+
+/* ---------- POV snapshot + win-rate tooltip ---------- */
+
+  /* --- Deal Summary / POV card --- */
+  .pov-snapshot {
+    margin-top: 8px;
+    border: 1px solid var(--card-border);
+    border-left: 4px solid var(--slack-purple-accent);
+    border-radius: 4px;
+    background: #fff;
+    max-width: 720px;
+    font-size: 13px;
+  }
+  .pov-snapshot .pov-header {
+    padding: 10px 16px 6px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .pov-snapshot .pov-title { font-weight: 900; font-size: 15px; }
+  .pov-snapshot .pov-badges {
+    display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+  }
+  .pov-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 700;
+    padding: 3px 9px; border-radius: 10px;
+    white-space: nowrap;
+  }
+  .pov-badge.forecast   { background: #FFF4DE; color: #8A5A00; }
+  .pov-badge.strategic  { background: #4B0F4C; color: #fff; }
+  .pov-badge.winrate    { background: #E6F4EA; color: #1B6B3A; cursor: default; position: relative; }
+  .pov-section { padding: 6px 16px; }
+  .pov-section .pov-label {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--slack-text-muted); margin-bottom: 3px;
+  }
+  .pov-section p { margin: 0; line-height: 1.5; color: var(--slack-text); }
+  .pov-contact {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 16px 10px;
+  }
+  .pov-contact .avatar-sm {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: #E8912D; color: #fff; font-size: 11px; font-weight: 800;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .pov-contact .contact-name { font-weight: 700; }
+  .pov-contact .contact-role { color: var(--slack-text-muted); font-size: 12px; }
+  .pov-footer {
+    padding: 8px 16px 10px;
+    border-top: 1px solid var(--slack-hairline);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  /* Win rate tooltip */
+  .winrate-tooltip {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    background: #1D1C1D;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
+    padding: 8px 10px;
+    border-radius: 6px;
+    width: 280px;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    white-space: normal;
+    pointer-events: none;
+  }
+  .pov-badge.winrate { overflow: visible; }
+  .pov-badge.winrate:hover .winrate-tooltip { display: block; }

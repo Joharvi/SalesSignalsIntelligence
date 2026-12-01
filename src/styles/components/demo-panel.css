@@ -1,0 +1,315 @@
+/* ---------- Legacy demo controls (hidden) ---------- */
+
+  .demo-controls {
+    width: 220px;
+    flex-shrink: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 24px 16px;
+    display: flex; flex-direction: column; align-items: stretch; gap: 16px;
+    font-size: 12px;
+    color: var(--slack-text-muted);
+    border-right: 1px solid rgba(0,0,0,0.08);
+  }
+  .demo-controls .step-counter {
+    background: #fff;
+    padding: 8px 12px; border-radius: 10px;
+    box-shadow: var(--shadow-card);
+    line-height: 1.5;
+  }
+  .demo-controls .step-counter b { color: var(--slack-text); }
+  .demo-controls .restart {
+    background: #fff;
+    padding: 7px 14px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-card);
+    border: none;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--slack-text-link);
+    font-weight: 700;
+    text-align: center;
+    display: block;
+    width: 100%;
+  }
+  .demo-controls .restart:hover { background: #F8F8F8; }
+
+/* ---------- Step / block visibility + animations ---------- */
+
+  /* --- Step-by-step disclosure --- */
+  .step { display: none; }
+  .step.visible {
+    display: grid;
+    animation: stepIn 0.35s ease-out;
+  }
+  .step-block { display: none; }
+  .step-block.visible {
+    display: block;
+    animation: stepIn 0.35s ease-out;
+  }
+  @keyframes stepIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* --- Typing indicator --- */
+  .typing-indicator {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 0 4px;
+  }
+  .typing-indicator.visible { display: flex; }
+  .typing-indicator span {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--slack-text-muted);
+    animation: typingBounce 1.2s ease-in-out infinite;
+  }
+  .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce {
+    0%,60%,100% { transform: translateY(0); opacity: 0.4; }
+    30%         { transform: translateY(-5px); opacity: 1; }
+  }
+
+  /* --- Nudge hint --- */
+  .nudge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #FFF8E4; color: #6B4A00;
+    padding: 2px 10px; border-radius: 10px;
+    font-size: 11px; font-weight: 700;
+    animation: nudgePulse 1.6s ease-in-out infinite;
+  }
+  /* Pulse on Prepare Proposal button in opp panel */
+  #opp-panel .btn.primary { animation: proposalPulse 1.6s ease-out infinite; }
+  /* Animated nudge on opportunity link */
+  @keyframes linkPulse {
+    0%, 100% { background: rgba(196,121,227,0.15); border-radius: 3px; }
+    50%       { background: rgba(196,121,227,0.35); border-radius: 3px; }
+  }
+  .opp-link-pulse { animation: linkPulse 1.2s ease-in-out infinite; padding: 1px 3px; margin: -1px -3px; }
+  @keyframes btnBorderNudge {
+    0%,100% { box-shadow: 0 0 0 6px rgba(0,122,90,0.3); }
+    50%     { box-shadow: 0 0 0 6px rgba(0,122,90,0.04); }
+  }
+  @keyframes nudgePulse {
+    0%,100% { transform: scale(1); }
+    50%     { transform: scale(1.04); }
+  }
+
+
+/* ---------- Demo panel (dark guided-tour card) ---------- */
+
+  /* ═══════════════════════════════════════════════════════════
+     Demo Panel — guided tour card
+     ═══════════════════════════════════════════════════════════ */
+  .demo-controls { display: none; }   /* hide legacy bar */
+
+  .demo-panel {
+    width: 180px;
+    flex-shrink: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #1E1523;
+    color: #fff;
+    padding: 20px 16px 24px;
+    font-size: 13px;
+    line-height: 1.5;
+    transition: width 0.25s ease, padding 0.25s ease, opacity 0.2s;
+  }
+  body.panel-collapsed .demo-panel {
+    width: 0;
+    padding: 0;
+    overflow: hidden;
+    opacity: 0;
+  }
+  .dp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .dp-phase {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    color: #C479E3;
+    text-transform: uppercase;
+    line-height: 1.4;
+    flex: 1;
+  }
+  .dp-header-btns {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .dp-icon-btn {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: rgba(255,255,255,0.65);
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1;
+    padding: 0;
+    transition: background 0.15s;
+  }
+  .dp-icon-btn:hover { background: rgba(255,255,255,0.18); }
+  .dp-progress {
+    display: flex;
+    gap: 4px;
+  }
+  .dp-seg {
+    height: 3px;
+    flex: 1;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.14);
+    transition: background 0.35s ease;
+  }
+  .dp-seg.done   { background: #C479E3; }
+  .dp-seg.active { background: rgba(196,121,227,0.5); }
+  .dp-flow-name {
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .dp-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dp-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.25;
+    color: #fff;
+  }
+  .dp-desc {
+    margin: 0;
+    font-size: 13px;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.65;
+  }
+  .dp-cta {
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.5;
+  }
+  .dp-cta-arrow {
+    color: #C479E3;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+    line-height: 1.35;
+  }
+  .dp-cta strong { color: #fff; font-weight: 700; }
+  .dp-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+  }
+  .dp-autoplay {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: rgba(255,255,255,0.45);
+    font-size: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .dp-autoplay input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #C479E3;
+    cursor: pointer;
+  }
+  .dp-nav {
+    display: flex;
+    gap: 6px;
+  }
+  .dp-btn {
+    flex: 1;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .dp-btn-back {
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.75);
+  }
+  .dp-btn-back:hover { background: rgba(255,255,255,0.18); }
+  .dp-btn-next {
+    background: #fff;
+    color: #1E1523;
+  }
+  .dp-btn-next:hover { background: #F0E6F6; }
+  /* Expand pill — visible only when panel is collapsed */
+  .dp-expand-pill {
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #1E1523;
+    color: #C479E3;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 6px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    writing-mode: vertical-lr;
+    z-index: 200;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.25);
+    animation: pulse 1.6s ease-out infinite;
+  }
+  body.panel-collapsed .dp-expand-pill { display: block; }
+  .dp-flow-switcher {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .dp-flow-switcher button {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.5);
+    text-align: left;
+    transition: background 0.15s, color 0.15s;
+  }
+  .dp-flow-switcher button.active {
+    background: rgba(196,121,227,0.18);
+    color: #C479E3;
+  }
+  .dp-flow-switcher button:hover:not(.active) { background: rgba(255,255,255,0.14); color: rgba(255,255,255,0.75); }
