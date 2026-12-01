@@ -4,7 +4,7 @@ A browser-runnable, interactive Slack app prototype built for stakeholder demos.
 
 This is a **template** — fork it, swap the account data, and you have a new demo in minutes. The current implementation is **Sales Signals**, an agentic selling assistant embedded in Slack.
 
-> **[→ View live template demo](https://sales-intelligence-5nov2026.surge.sh/index.html?flow=04)**
+> **[→ View live template demo](https://joharvi.github.io/SalesSignalsIntelligence/index.html?flow=04)**
 
 ---
 
