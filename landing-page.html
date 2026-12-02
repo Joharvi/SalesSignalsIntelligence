@@ -28,39 +28,49 @@
 
 <!-- ── Page content ──────────────────────────────────────── -->
 <div class="page-content">
+  <div class="page-columns">
 
-  <!-- ── Team: Idea ────────────────────────────────────────── -->
-  <div class="team-section">
-    <div class="team-label">Idea and Domain Knowledge</div>
-    <div class="team" id="team-idea"></div>
-  </div>
+    <!-- ── Column 1: Team + Comparison ──────────────────────── -->
+    <div class="col-left">
 
-  <!-- ── Team: Validated ───────────────────────────────────── -->
-  <div class="team-section">
-    <div class="team-label">
-      Prototype Validated by
-      <a id="lp-feedback-link" href="#" target="_blank" class="feedback-link">📓 User Feedback ↗</a>
+      <!-- ── Team: Idea ──────────────────────────────────────── -->
+      <div class="team-section">
+        <div class="team-label">Idea and Domain Knowledge</div>
+        <div class="team" id="team-idea"></div>
+      </div>
+
+      <!-- ── Team: Validated ─────────────────────────────────── -->
+      <div class="team-section">
+        <div class="team-label">
+          Prototype Validated by
+          <a id="lp-feedback-link" href="#" target="_blank" class="feedback-link">📓 User Feedback ↗</a>
+        </div>
+        <div class="team" id="team-validated"></div>
+      </div>
+
+      <!-- ── Team: Design ────────────────────────────────────── -->
+      <div class="team-section">
+        <div class="team-label">Concept and Design by</div>
+        <div class="team" id="team-design"></div>
+      </div>
+
+      <!-- ── Comparison writeup ──────────────────────────────── -->
+      <div class="writeup">
+        <div class="comparison">
+          <div class="comparison-col" id="comparison-today"></div>
+          <div class="comparison-col new-col" id="comparison-new"></div>
+        </div>
+      </div>
+
     </div>
-    <div class="team" id="team-validated"></div>
-  </div>
 
-  <!-- ── Team: Design ──────────────────────────────────────── -->
-  <div class="team-section">
-    <div class="team-label">Concept and Design by</div>
-    <div class="team" id="team-design"></div>
-  </div>
-
-  <!-- ── Comparison writeup ────────────────────────────────── -->
-  <div class="writeup">
-    <div class="comparison">
-      <div class="comparison-col" id="comparison-today"></div>
-      <div class="comparison-col new-col" id="comparison-new"></div>
+    <!-- ── Column 2: Flow cards ──────────────────────────────── -->
+    <div class="col-right">
+      <div class="section-label">Prototype Flows</div>
+      <div class="flow-grid" id="flow-grid"></div>
     </div>
-  </div>
 
-  <!-- ── Flow grid ─────────────────────────────────────────── -->
-  <div class="section-label">Prototype Flows</div>
-  <div class="flow-grid" id="flow-grid"></div>
+  </div>
 
   <hr class="divider" />
   <div class="footer" id="lp-footer"></div>
