@@ -10,50 +10,62 @@
 </head>
 <body>
 
-<!-- ── Header ────────────────────────────────────────────── -->
-<div class="header">
-  <img class="sf-logo"
-       src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Salesforce.com_logo.svg"
-       alt="Salesforce" />
+<!-- ── Top navigation bar ─────────────────────────────────── -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <img class="sf-logo" src="assets/images/Salesforce Logo.svg" alt="Salesforce" />
+    <div class="topbar-divider"></div>
+    <img class="topbar-slackbot" src="assets/icons/slackbot-icon.png" alt="Sales Signals" />
+    <span class="topbar-product-name">Sales Signals Intelligence</span>
+  </div>
+</div>
+
+<!-- ── Hero ──────────────────────────────────────────────── -->
+<div class="hero">
   <div class="eyebrow" id="lp-eyebrow"></div>
   <h1 id="lp-title"></h1>
 </div>
 
-<!-- ── Team: Idea ────────────────────────────────────────── -->
-<div class="team-section">
-  <div class="team-label">Idea and Domain Knowledge:</div>
-  <div class="team" id="team-idea"></div>
-</div>
+<!-- ── Page content ──────────────────────────────────────── -->
+<div class="page-content">
 
-<!-- ── Team: Validated ───────────────────────────────────── -->
-<div class="team-section">
-  <div class="team-label">
-    Prototype Validated by:
-    <a id="lp-feedback-link" href="#" target="_blank" class="feedback-link">📓 User Feedback (Notebook) ↗</a>
+  <!-- ── Team: Idea ────────────────────────────────────────── -->
+  <div class="team-section">
+    <div class="team-label">Idea and Domain Knowledge</div>
+    <div class="team" id="team-idea"></div>
   </div>
-  <div class="team" id="team-validated"></div>
-</div>
 
-<!-- ── Team: Design ──────────────────────────────────────── -->
-<div class="team-section">
-  <div class="team-label">Concept and Design by:</div>
-  <div class="team" id="team-design"></div>
-</div>
-
-<!-- ── Comparison writeup ────────────────────────────────── -->
-<div class="writeup">
-  <div class="comparison">
-    <div class="comparison-col" id="comparison-today"></div>
-    <div class="comparison-col new-col" id="comparison-new"></div>
+  <!-- ── Team: Validated ───────────────────────────────────── -->
+  <div class="team-section">
+    <div class="team-label">
+      Prototype Validated by
+      <a id="lp-feedback-link" href="#" target="_blank" class="feedback-link">📓 User Feedback ↗</a>
+    </div>
+    <div class="team" id="team-validated"></div>
   </div>
+
+  <!-- ── Team: Design ──────────────────────────────────────── -->
+  <div class="team-section">
+    <div class="team-label">Concept and Design by</div>
+    <div class="team" id="team-design"></div>
+  </div>
+
+  <!-- ── Comparison writeup ────────────────────────────────── -->
+  <div class="writeup">
+    <div class="comparison">
+      <div class="comparison-col" id="comparison-today"></div>
+      <div class="comparison-col new-col" id="comparison-new"></div>
+    </div>
+  </div>
+
+  <!-- ── Flow grid ─────────────────────────────────────────── -->
+  <div class="section-label">Prototype Flows</div>
+  <div class="flow-grid" id="flow-grid"></div>
+
+  <hr class="divider" />
+  <div class="footer" id="lp-footer"></div>
+
 </div>
-
-<!-- ── Flow grid ─────────────────────────────────────────── -->
-<div class="section-label">Prototype Flows</div>
-<div class="flow-grid" id="flow-grid"></div>
-
-<hr class="divider" />
-<div class="footer" id="lp-footer"></div>
 
 <!-- ── Flow selection modal ──────────────────────────────── -->
 <div class="modal-overlay" id="flow-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">

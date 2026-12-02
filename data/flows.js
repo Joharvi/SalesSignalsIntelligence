@@ -30,8 +30,9 @@ window.DEMO_FLOWS = {
       { name: 'Kendra Kolb',        role: 'Territory AE 5',                   avatar: 'https://ca.slack-edge.com/E7T5PNK3P-U01JX10QYAU-f1ae86d2f769-192' }
     ],
     design: [
-      { name: 'Nam Hua',       role: 'Lead Product Designer', avatar: 'https://avatars.slack-edge.com/2023-06-19/5450290022387_9e7f18a4f3ef3c50ec82_original.jpg' },
-      { name: 'Alifiya Naik',  role: 'Lead UX Designer',      avatar: 'https://avatars.slack-edge.com/2024-11-15/8061160640560_c245581c9b4a789386a4_original.jpg' }
+      { name: 'Nam Hua',        role: 'Lead Product Designer',   avatar: 'https://avatars.slack-edge.com/2023-06-19/5450290022387_9e7f18a4f3ef3c50ec82_original.jpg' },
+      { name: 'Alifiya Naik',   role: 'Lead UX Designer',        avatar: 'https://avatars.slack-edge.com/2024-11-15/8061160640560_c245581c9b4a789386a4_original.jpg' },
+      { name: 'Joharvi Garcia', role: 'Senior Product Designer',  avatar: 'assets/images/JohaPic_1-1.jpg' }
     ]
   },
 

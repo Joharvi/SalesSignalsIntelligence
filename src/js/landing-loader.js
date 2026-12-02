@@ -36,6 +36,19 @@
     c.innerHTML = members.map(teamMemberHTML).join('');
   }
 
+  function renderRoleCard(containerId, members) {
+    var c = document.getElementById(containerId);
+    if (!c) return;
+    var seen = {};
+    var roles = [];
+    members.forEach(function(m) {
+      if (!seen[m.role]) { seen[m.role] = true; roles.push(m.role); }
+    });
+    c.innerHTML = '<div class="role-card">' +
+      roles.map(function(r) { return '<span class="role-tag">' + r + '</span>'; }).join('') +
+      '</div>';
+  }
+
   function renderFeedbackLink() {
     var link = document.getElementById('lp-feedback-link');
     if (link) link.href = f.meta.feedbackUrl;
@@ -155,8 +168,8 @@
 
   function init() {
     renderHeader();
-    renderTeam('team-idea', f.team.idea);
-    renderTeam('team-validated', f.team.validated);
+    renderRoleCard('team-idea', f.team.idea);
+    renderRoleCard('team-validated', f.team.validated);
     renderTeam('team-design', f.team.design);
     renderFeedbackLink();
     renderComparison();
