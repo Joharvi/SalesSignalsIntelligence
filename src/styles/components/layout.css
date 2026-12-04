@@ -5,16 +5,17 @@
     flex: 1;
     min-width: 0;
     height: 100vh;
-    background: var(--slack-aubergine);
+    background: linear-gradient(170deg, #611F69 0%, #4A154B 55%, #39063A 100%);
+    border-top: 1px solid rgba(249,237,255,0.25);
     border-radius: 0;
     overflow: hidden;
     display: grid;
-    grid-template-rows: 44px 1fr;
+    grid-template-rows: 40px 1fr;
   }
   .slack-topbar {
     display: grid;
-    grid-template-columns: 330px 1fr 220px;
-    background: var(--slack-aubergine);
+    grid-template-columns: 334px 1fr 220px;
+    background: transparent;
     color: #fff;
     align-items: center;
     padding: 0 10px;
@@ -34,7 +35,7 @@
   .slack-topbar .window-controls .tl.max   { background: #28C840; }
   .slack-topbar .nav-arrows {
     display: flex; align-items: center; gap: 2px;
-    margin-left: 14px; color: #D5C5D5;
+    margin-left: 14px; color: rgba(249,237,255,0.78);
   }
   .slack-topbar .nav-arrows button,
   .slack-topbar .right button.icon-btn {
@@ -83,7 +84,7 @@
     padding: 2px 4px 2px 6px;
     border-radius: 6px;
     cursor: pointer;
-    color: #D5C5D5;
+    color: rgba(249,237,255,0.78);
     transition: background 120ms ease;
   }
   .slack-topbar .right .workspace-switcher:hover { background: rgba(255,255,255,0.08); color: #fff; }
@@ -96,7 +97,7 @@
     box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.08);
   }
   .slack-topbar .search {
-    background: #603E62;
+    background: rgba(249,237,255,0.25);
     color: #fff;
     height: 26px;
     border-radius: 6px;
@@ -113,11 +114,11 @@
     flex: 1;
     font-size: 13px;
   }
-  .slack-topbar .search input::placeholder { color: #E4D8E4; }
+  .slack-topbar .search input::placeholder { color: rgba(249,237,255,0.65); }
   .slack-topbar .right { justify-self: end; display: flex; gap: 10px; align-items: center; }
   .slack-body {
     display: grid;
-    grid-template-columns: 70px 220px 1fr;
+    grid-template-columns: 76px 258px 1fr;
     min-height: 0;
   }
 
@@ -125,9 +126,10 @@
 
   /* ---------- Nav rail ---------- */
   .rail {
-    background: var(--slack-aubergine);
+    background: transparent;
     display: flex; flex-direction: column; align-items: center;
     padding-top: 8px; gap: 14px; color: #fff;
+    border-top-left-radius: 6px;
   }
   .rail .ws {
     width: 36px; height: 36px; border-radius: 8px;
@@ -137,14 +139,16 @@
   .rail .ws svg { width: 26px; }
   .rail-item {
     display: flex; flex-direction: column; align-items: center;
-    gap: 2px; font-size: 11px; line-height: 12px; font-weight: var(--custom-font-weight-bold, 700); opacity: .85; cursor: default;
+    gap: 2px; font-size: 11px; line-height: 12px; font-weight: var(--custom-font-weight-bold, 700); cursor: default;
+    color: rgba(249,237,255,0.78);
   }
   .rail-item .ico {
     width: 36px; height: 36px; border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
   }
-  .rail-item.on .ico { background: rgba(255,255,255,.22); }
-  .rail-item:not(.on):hover .ico { background: rgba(255,255,255,.12); }
+  .rail-item.on { color: #fff; }
+  .rail-item.on .ico { background: rgba(249,237,255,0.25); }
+  .rail-item:not(.on):hover .ico { background: rgba(249,237,255,0.12); }
   .rail-item svg { width: 20px; height: 20px; }
   .rail .spacer { flex: 1; }
   .rail .me { margin-bottom: 14px; position: relative; }
@@ -156,24 +160,25 @@
   .rail .me i {
     position: absolute; right: -3px; bottom: -3px;
     width: 12px; height: 12px; border-radius: 50%;
-    background: #2BAC76; border: 2.5px solid var(--slack-aubergine);
+    background: #2BAC76; border: 2.5px solid #39063A;
   }
 
 /* ---------- Sidebar ---------- */
 
   /* ---------- Sidebar ---------- */
   .sidebar {
-    background: var(--aub-side);
+    background: rgba(249,237,255,0.11);
     color: var(--slack-sidebar-text);
     overflow-y: auto;
-    border-top-left-radius: 8px;
-    border-right: 1px solid rgba(0,0,0,.18);
+    border-top-left-radius: 6px;
+    border-right: 1px solid rgba(0,0,0,.12);
+    box-shadow: 0px 4px 12px 0px rgba(0,0,0,0.1);
     display: flex;
     flex-direction: column;
   }
   .workspace {
     flex: none;
-    height: 49px;
+    height: 50px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -182,7 +187,7 @@
     position: sticky;
     top: 0;
     z-index: 1;
-    background: var(--aub-side);
+    background: #72367A;
   }
   .workspace-name {
     display: flex; align-items: center; gap: 4px;
@@ -244,7 +249,7 @@
     width: 8px; height: 8px; border-radius: 50%;
     background: #2BAC76;
     display: inline-block; flex-shrink: 0;
-    border: 2px solid var(--aub-side);
+    border: 2px solid #72367A;
   }
   .side-item.active .presence { border-color: var(--slack-sidebar-active-bg); }
   .side-item .app-square {
@@ -263,7 +268,7 @@
   .side-item .dm-avatar i {
     position: absolute; right: -3px; bottom: -3px;
     width: 9px; height: 9px; border-radius: 50%;
-    background: #2BAC76; border: 2px solid var(--aub-side);
+    background: #2BAC76; border: 2px solid #72367A;
   }
   .side-item.active .dm-avatar i { border-color: var(--slack-sidebar-active-bg); }
 
@@ -272,9 +277,11 @@
   /* ---------- Main pane ---------- */
   .main {
     display: grid;
-    grid-template-rows: 56px auto 1fr auto;
+    grid-template-rows: 50px auto 1fr auto;
     min-height: 0;
     background: #fff;
+    border-top-right-radius: 6px;
+    box-shadow: 0px 4px 12px 0px rgba(0,0,0,0.1);
     position: relative;
     overflow: hidden;
   }

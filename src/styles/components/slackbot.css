@@ -27,7 +27,7 @@ body.show-flow-04 #btn-topbar-slackbot { animation: sbPulse 1.8s ease-out infini
 
 /* ── Full-screen shell ───────────────────────────────────── */
 .sb-full {
-  position: absolute; top: 0; right: 0; bottom: 0; left: 70px; z-index: 60;
+  position: absolute; top: 50px; right: 0; bottom: 0; left: 0; z-index: 60;
   display: none; background: #fff; border-top-left-radius: 8px; overflow: hidden;
   grid-template-columns: 240px 1fr auto;
   animation: sbOpen .22s ease-out;

@@ -48,6 +48,8 @@
     border: 1px solid var(--card-border);
     background: #fff;
     max-width: 720px;
+    border-radius: 4px;
+    overflow: hidden;
   }
   .bk-card.attn { border-left-color: var(--slack-yellow); }
   .bk-card.ok { border-left-color: var(--slack-green); }

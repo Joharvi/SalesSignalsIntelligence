@@ -227,7 +227,7 @@
         <div class="sb-canvas-body" id="sb-canvas-body"></div>
         <div class="sb-canvas-foot" id="sb-canvas-foot"></div>
       </aside>`;
-    document.querySelector('.slack-body').appendChild(el);
+    document.querySelector('.main').appendChild(el);
 
     const input = el.querySelector('#sb-input');
     input.addEventListener('keydown', e => {
@@ -281,6 +281,19 @@
   function closeSlackbot() {
     const el = $('sb-full');
     if (el) el.classList.remove('open');
+    const btn = $('btn-slackbot-toggle');
+    if (btn) btn.classList.remove('active');
+  }
+
+  function toggleSlackbot() {
+    const el = $('sb-full');
+    if (el && el.classList.contains('open')) {
+      closeSlackbot();
+    } else {
+      sbLaunch();
+      const btn = $('btn-slackbot-toggle');
+      if (btn) btn.classList.add('active');
+    }
   }
 
   function sbAskProposal(text) {
@@ -589,7 +602,7 @@
   }, true);
 
   Object.assign(window, {
-    sbLaunch, openSlackbot, closeSlackbot, sbAskProposal, sbBuildScenarios, sbOpenScenario, sbCloseCanvas,
+    sbLaunch, openSlackbot, closeSlackbot, toggleSlackbot, sbAskProposal, sbBuildScenarios, sbOpenScenario, sbCloseCanvas,
     sbSelectScenario, sbShareManager, sbGenerateDeck, sbStartApproval, sbSendApproval, sbCreateQuote,
     sbSend, sbNotInDemo, sbChipNotInDemo, sbRestart
   });

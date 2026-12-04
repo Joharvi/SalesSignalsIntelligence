@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1200" />
+  <title>Component Gallery — Slack Prototype Kit</title>
+  <link rel="icon" type="image/png" href="assets/icons/slackbot-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <!-- Design tokens -->
+  <link rel="stylesheet" href="src/styles/tokens.css" />
+  <!-- Component styles (selective, no Slack chrome) -->
+  <link rel="stylesheet" href="src/styles/components/message.css" />
+  <link rel="stylesheet" href="src/styles/components/scenario.css" />
+  <link rel="stylesheet" href="src/styles/components/table.css" />
+  <link rel="stylesheet" href="src/styles/components/utility.css" />
+  <!-- Gallery layout -->
+  <link rel="stylesheet" href="src/styles/gallery.css" />
+</head>
+<body>
+
+<!-- ── Topbar ───────────────────────────────────────────── -->
+<div class="g-topbar">
+  <a class="g-topbar-brand" href="landing-page.html">
+    <img src="assets/icons/slackbot-icon.png" alt="Slack Prototype Kit" />
+    Slack Prototype Kit
+  </a>
+  <nav class="g-topbar-nav">
+    <a href="#messages">Messages</a>
+    <a href="#cards">Cards</a>
+    <a href="#buttons">Buttons</a>
+    <a href="#options">Options</a>
+    <a href="#pills">Pills</a>
+    <a href="#banners">Banners</a>
+    <a href="#misc">Misc</a>
+    <a href="#table">Table</a>
+    <a href="#tokens">Tokens</a>
+  </nav>
+  <a class="g-back-link" href="landing-page.html">← Back to Index</a>
+</div>
+
+<!-- ── Hero ─────────────────────────────────────────────── -->
+<div class="g-hero">
+  <div class="g-hero-eyebrow">Slack Prototype Kit</div>
+  <h1>Component Gallery</h1>
+  <p>Every reusable UI component for Slack prototype demos. Copy the HTML snippet and drop it into your prototype. All styles come from the shared component CSS — no custom overrides needed.</p>
+</div>
+
+<!-- ── Content ───────────────────────────────────────────── -->
+<div class="g-content">
+
+  <!-- ══════════════════════════════════════════
+       1 · Messages & Avatars
+  ══════════════════════════════════════════ -->
+  <div class="g-section" id="messages">
+    <div class="g-section-header">
+      <div class="g-section-title">Messages &amp; Avatars</div>
+      <div class="g-section-desc">The standard message layout for the conversation feed. Use <code>.msg</code> as the outer wrapper — it creates a 2-column grid (avatar | content).</div>
+    </div>
+
+    <!-- Bot / App message -->
+    <div class="g-component">
+      <div class="g-label">Bot / App message</div>
+      <div class="g-preview">
+        <div class="msg">
+          <div class="avatar app">
+            <img src="assets/icons/slackbot-icon.png" style="width:28px;height:28px;border-radius:4px;object-fit:cover;" alt="Bot" />
+          </div>
+          <div>
+            <div class="meta">
+              <span class="username">Quote Assistant</span>
+              <span class="app-tag">APP</span>
+              <span class="ts">9:04 AM</span>
+            </div>
+            <div class="body">Bot message text goes here. Use <code>.avatar.app</code> with an <code>&lt;img&gt;</code> tag inside.</div>
+          </div>
+        </div>
+      </div>
+      <div class="g-code"><pre>&lt;div class="msg"&gt;
+  &lt;div class="avatar app"&gt;
+    &lt;img src="assets/icons/slackbot-icon.png"
+         style="width:28px;height:28px;border-radius:4px;object-fit:cover;" alt="Bot" /&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;div class="meta"&gt;
+      &lt;span class="username"&gt;Quote Assistant&lt;/span&gt;
+      &lt;span class="app-tag"&gt;APP&lt;/span&gt;
+      &lt;span class="ts"&gt;9:04 AM&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="body"&gt;Message text here.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre></div>
+    </div>
+
+    <!-- Human avatar variants -->
+    <div class="g-component">
+      <div class="g-label">Human message avatars</div>
+      <div class="g-preview">
+        <div class="msg">
+          <div class="avatar jordan">JL</div>
+          <div>
+            <div class="meta"><span class="username">Jordan Lee</span><span class="ts">9:03 AM</span></div>
+            <div class="body"><code>.avatar.jordan</code> — Account Executive (orange)</div>
+          </div>
+        </div>
+        <div class="msg">
+          <div class="avatar dealdesk">DD</div>
+          <div>
+            <div class="meta"><span class="username">Deal Desk</span><span class="ts">9:05 AM</span></div>
+            <div class="body"><code>.avatar.dealdesk</code> — Deal Desk team (green)</div>
+          </div>
+        </div>
+        <div class="msg">
+          <div class="avatar system">S</div>
+          <div>
+            <div class="meta"><span class="username">System</span><span class="ts">9:06 AM</span></div>
+            <div class="body"><code>.avatar.system</code> — System / automated (gray)</div>
+          </div>
+        </div>
+      </div>
+      <div class="g-code"><pre>&lt;!-- Avatar initials: pick the right color class --&gt;
+&lt;div class="avatar jordan"&gt;JL&lt;/div&gt;   &lt;!-- orange --&gt;
+&lt;div class="avatar dealdesk"&gt;DD&lt;/div&gt; &lt;!-- green  --&gt;
+&lt;div class="avatar system"&gt;S&lt;/div&gt;    &lt;!-- gray   --&gt;
+
+&lt;!-- Custom color: add .avatar.yourname { background: #HEX } to message.css --&gt;</pre></div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       2 · Block Kit Cards
+  ══════════════════════════════════════════ -->
+  <div class="g-section" id="cards">
+    <div class="g-section-header">
+      <div class="g-section-title">Block Kit Cards</div>
+      <div class="g-section-desc">The primary content container for bot messages. Add a variant class to <code>.bk-card</code> for a colored left-border accent.</div>
+    </div>
+
+    <div class="g-row">
+      <div class="g-col">
+        <div class="g-label">.bk-card — default</div>
+        <div class="bk-card">
+          <div class="bk-header">
+            <div class="bk-title">Card Title</div>
+            <span style="font-size:11px;color:var(--slack-text-muted);">Optional subtitle</span>
+          </div>
+          <div class="bk-divider"></div>
+          <div class="bk-section">
+            <div class="bk-fields">
+              <div class="label">Account</div><div class="value">Acme Corporation</div>
+              <div class="label">ACV</div><div class="value">$42,000</div>
+            </div>
+          </div>
+          <div class="bk-actions">
+            <button class="btn primary">Primary →</button>
+            <button class="btn ghost">Ghost</button>
+          </div>
+        </div>
+      </div>
+      <div class="g-col">
+        <div class="g-label">.bk-card.ok — success (green border)</div>
+        <div class="bk-card ok">
+          <div class="bk-header">
+            <div class="bk-title">Quote Approved</div>
+            <span class="approval-pill auto">✓ Auto-approved</span>
+          </div>
+          <div class="bk-divider"></div>
+          <div class="bk-section">
+            <div class="bk-fields">
+              <div class="label">Account</div><div class="value">Acme Corporation</div>
+              <div class="label">Tenant ID</div>
+              <div class="value" style="font-family:monospace;color:var(--slack-green);font-weight:700;">T012ABCDEF</div>
+            </div>
+          </div>
+          <div class="bk-actions">
+            <button class="btn primary">Send to customer →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-row" style="margin-top:16px;">
+      <div class="g-col">
+        <div class="g-label">.bk-card.attn — attention (yellow border)</div>
+        <div class="bk-card attn">
+          <div class="bk-header">
+            <div class="bk-title">Action Required</div>
+            <span class="metric-pill warning">Review needed</span>
+          </div>
+          <div class="bk-divider"></div>
+          <div class="bk-section"><p>This discount requires Deal Desk approval before the quote can be sent.</p></div>
+          <div class="bk-actions">
+            <button class="btn primary">Request approval →</button>
+            <button class="btn ghost">Skip for now</button>
+          </div>
+        </div>
+      </div>
+      <div class="g-col">
+        <div class="g-label">.bk-card.info — informational (blue border)</div>
+        <div class="bk-card info">
+          <div class="bk-header">
+            <div class="bk-title">FYI: Contract Renewing Soon</div>
+          </div>
+          <div class="bk-divider"></div>
+          <div class="bk-section"><p>This account's contract renews in 45 days. Consider starting the renewal process now.</p></div>
+          <div class="bk-actions">
+            <button class="btn blue">Start renewal →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;max-width:440px;">
+      <div class="g-label">.bk-card.new — new / highlight (purple border)</div>
+      <div class="bk-card new">
+        <div class="bk-header">
+          <div class="bk-title">New Signal Detected</div>
+        </div>
+        <div class="bk-divider"></div>
+        <div class="bk-section"><p>An upsell signal was detected for Acme Corp. Estimated expansion ACV: $18,000.</p></div>
+        <div class="bk-actions">
+          <button class="btn primary">Review signal →</button>
+          <button class="btn ghost">Dismiss</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-code" style="margin-top:16px;"><pre>&lt;div class="bk-card"&gt;        &lt;!-- default --&gt;
+&lt;div class="bk-card ok"&gt;     &lt;!-- green left border --&gt;
+&lt;div class="bk-card attn"&gt;   &lt;!-- yellow left border --&gt;
+&lt;div class="bk-card info"&gt;   &lt;!-- blue left border --&gt;
+&lt;div class="bk-card new"&gt;    &lt;!-- purple left border --&gt;</pre></div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       3 · Card Internals
+  ══════════════════════════════════════════ -->
+  <div class="g-section" id="card-internals">
+    <div class="g-section-header">
+      <div class="g-section-title">Card Internals</div>
+      <div class="g-section-desc">Mix and match these building blocks inside any <code>.bk-card</code>.</div>
+    </div>
+
+    <div class="g-row">
+      <div class="g-col">
+        <div class="g-label">bk-fields — 2-column key/value grid</div>
+        <div class="bk-card">
+          <div class="bk-fields">
+            <div class="label">Account</div><div class="value">Acme Corporation</div>
+            <div class="label">ACV</div><div class="value">$42,000</div>
+            <div class="label">Seats</div><div class="value">350</div>
+            <div class="label">Renewal</div><div class="value">Mar 31, 2027</div>
+            <div class="label">Status</div>
+            <div class="value"><span class="approval-pill auto">✓ Auto-approved</span></div>
+          </div>
+        </div>
+        <div class="g-code"><pre>&lt;div class="bk-fields"&gt;
+  &lt;div class="label"&gt;Account&lt;/div&gt;
+  &lt;div class="value"&gt;Acme Corporation&lt;/div&gt;
+  &lt;div class="label"&gt;ACV&lt;/div&gt;
+  &lt;div class="value"&gt;$42,000&lt;/div&gt;
+&lt;/div&gt;</pre></div>
+      </div>
+      <div class="g-col">
+        <div class="g-label">bk-header + bk-section + bk-divider</div>
+        <div class="bk-card">
+          <div class="bk-header">
+            <div class="bk-title">Card Header Title</div>
+            <span style="font-size:11px;color:var(--slack-text-muted);">11px subtitle</span>
+          </div>
+          <div class="bk-divider"></div>
+          <div class="bk-section">
+            <p>Use <code>.bk-section</code> for prose paragraphs. Wrap each paragraph in <code>&lt;p&gt;</code> tags. Add <code>.bk-divider</code> between sections.</p>
+          </div>
+          <div class="bk-divider"></div>
+          <div class="bk-section" style="color:var(--slack-text-muted);font-size:13px;">
+            Secondary text section — lighter color for status/metadata lines.
+          </div>
+        </div>
+        <div class="g-code"><pre>&lt;div class="bk-header"&gt;
+  &lt;div class="bk-title"&gt;Title&lt;/div&gt;
+  &lt;span style="font-size:11px;color:var(--slack-text-muted);"&gt;Subtitle&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="bk-divider"&gt;&lt;/div&gt;
+&lt;div class="bk-section"&gt;
+  &lt;p&gt;Prose text.&lt;/p&gt;
+&lt;/div&gt;</pre></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       4 · Buttons
+  ══════════════════════════════════════════ -->
+  <div class="g-section" id="buttons">
+    <div class="g-section-header">
+      <div class="g-section-title">Buttons</div>
+      <div class="g-section-desc">All buttons use <code>.btn</code> as the base class. Put them inside a <code>.bk-actions</code> wrapper. The CTA button in an interactive demo step should call <code>onclick="advance(['next-step-id'], this)"</code>.</div>
+    </div>
+
+    <div class="g-preview">
+      <div class="bk-actions">
+        <button class="btn primary">.btn.primary</button>
+        <button class="btn blue">.btn.blue</button>
+        <button class="btn ghost">.btn.ghost</button>
+        <button class="btn secondary">.btn.secondary</button>
+        <button class="btn danger">.btn.danger</button>
+        <button class="btn" disabled>.btn disabled</button>
+      </div>
+    </div>
+    <div class="g-code"><pre>&lt;div class="bk-actions"&gt;
+  &lt;button class="btn primary" onclick="advance(['step-id'], this)"&gt;Primary →&lt;/button&gt;
+  &lt;button class="btn blue"&gt;Blue&lt;/button&gt;
+  &lt;button class="btn ghost"&gt;Ghost&lt;/button&gt;
+  &lt;button class="btn secondary"&gt;Secondary&lt;/button&gt;
+  &lt;button class="btn danger"&gt;Danger&lt;/button&gt;
+  &lt;button class="btn" disabled&gt;Disabled&lt;/button&gt;
+&lt;/div&gt;</pre></div>
+
+    <div style="margin-top:12px;padding:12px 16px;background:#fff;border:1px solid var(--slack-border);border-radius:8px;font-size:13px;color:var(--slack-text-muted);">
+      <strong style="color:var(--slack-text);">Pulse animation</strong> — add <code>style="animation:proposalPulse 1.5s ease-in-out infinite;"</code> to highlight the primary CTA at the start of a demo step.
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       5 · Option Lists
+  ══════════════════════════════════════════ -->
+  <div class="g-section" id="options">
+    <div class="g-section-header">
+      <div class="g-section-title">Option Lists</div>
+      <div class="g-section-desc">Multi-select (checkbox) or single-select (radio) lists inside a card. Use <code>.opt-row.opt-disabled</code> for unavailable options.</div>
+    </div>
+
+    <div class="g-row">
+      <div class="g-col">
+        <div class="g-label">Checkbox list</div>
+        <div class="bk-card">
+          <div class="bk-header"><div class="bk-title">Select deliverables</div></div>
+          <div class="bk-divider"></div>
+          <div class="opt-list">
+            <label class="opt-row">
+              <input type="checkbox" class="opt-cb" checked />
+              <div>
+                <div class="opt-title">Executive Summary</div>
+                <div class="opt-desc">1-page overview for stakeholders.</div>
+              </div>
+            </label>
+            <label class="opt-row">
+              <input type="checkbox" class="opt-cb" />
+              <div>
+                <div class="opt-title">Full Proposal Deck</div>
+                <div class="opt-desc">15-slide deck with business case.</div>
+              </div>
+            </label>
+            <label class="opt-row opt-disabled">
+              <input type="checkbox" class="opt-cb" disabled />
+              <div>
+                <div class="opt-title">Not Available</div>
+                <div class="opt-desc">Not available in this demo.</div>
+              </div>
+            </label>
+          </div>
+          <div class="bk-actions">
+            <button class="btn primary">Submit →</button>
+          </div>
+        </div>
+      </div>
+      <div class="g-col">
+        <div class="g-label">Radio list</div>
+        <div class="bk-card">
+          <div class="bk-header"><div class="bk-title">How would you like to proceed?</div></div>
+          <div class="bk-divider"></div>
+          <div class="opt-list">
+            <label class="opt-row">
+              <input type="radio" name="demo-radio" class="opt-cb" checked />
+              <div>
+                <div class="opt-title">Create a SOPS ticket</div>
+                <div class="opt-desc">Bot fills in all required fields automatically. Est. 2 hours.</div>
+              </div>
+            </label>
+            <label class="opt-row">
+              <input type="radio" name="demo-radio" class="opt-cb" />
+              <div>
+                <div class="opt-title">Enter Tenant ID manually</div>
+                <div class="opt-desc">If you have the ID from the customer, paste it here.</div>
+              </div>
+            </label>
+            <label class="opt-row opt-disabled">
+              <input type="radio" name="demo-radio" class="opt-cb" disabled />
+              <div>
+                <div class="opt-title">Skip for now</div>
+                <div class="opt-desc">Not available in this demo.</div>
+              </div>
+            </label>
+          </div>
+          <div class="bk-actions">
+            <button class="btn primary">Submit →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="g-code" style="margin-top:12px;"><pre>&lt;div class="opt-list"&gt;
+  &lt;label class="opt-row"&gt;
+    &lt;input type="checkbox" class="opt-cb" /&gt;    &lt;!-- or type="radio" --&gt;
+    &lt;div&gt;
+      &lt;div class="opt-title"&gt;Option Title&lt;/div&gt;
+      &lt;div class="opt-desc"&gt;Short description.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/label&gt;
+  &lt;label class="opt-row opt-disabled"&gt;
+    &lt;input type="checkbox" class="opt-cb" disabled /&gt;
+    &lt;div&gt;
+      &lt;div class="opt-title"&gt;Unavailable&lt;/div&gt;
+      &lt;div class="opt-desc"&gt;Not available in this demo.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</pre></div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       6 · Pills
+  ══════════════════════════════════════════ -->
+  <div class="g-section" id="pills">
+    <div class="g-section-header">
+      <div class="g-section-title">Pills &amp; Status Labels</div>
+      <div class="g-section-desc">Three pill systems for different contexts: approval tier, metric/win-rate, and inline renewal state.</div>
+    </div>
+
+    <!-- Approval pills -->
+    <div class="g-component">
+      <div class="g-label">Approval pills — use in bk-header or bk-fields value</div>
+      <div class="g-pill-row">
+        <span class="approval-pill auto">✓ Auto-approved</span>
+        <span class="approval-pill mgr">⚠ Manager approval</span>
+        <span class="approval-pill dd">Deal Desk required</span>
+        <span class="approval-pill vp">VP approval required</span>
+      </div>
+      <div class="g-code"><pre>&lt;span class="approval-pill auto"&gt;✓ Auto-approved&lt;/span&gt;
+&lt;span class="approval-pill mgr"&gt;⚠ Manager approval&lt;/span&gt;
+&lt;span class="approval-pill dd"&gt;Deal Desk required&lt;/span&gt;
+&lt;span class="approval-pill vp"&gt;VP approval required&lt;/span&gt;</pre></div>
+    </div>
+
+    <!-- Metric pills -->
+    <div class="g-component">
+      <div class="g-label">Metric pills — win-rate, risk, and forecast labels</div>
+      <div class="g-pill-row">
+        <span class="metric-pill positive">Win 61%</span>
+        <span class="metric-pill">Win 52%</span>
+        <span class="metric-pill warning">Review needed</span>
+        <span class="metric-pill negative">At risk</span>
+      </div>
+      <div class="g-code"><pre>&lt;span class="metric-pill positive"&gt;Win 61%&lt;/span&gt;
+&lt;span class="metric-pill"&gt;Win 52%&lt;/span&gt;
+&lt;span class="metric-pill warning"&gt;Review needed&lt;/span&gt;
+&lt;span class="metric-pill negative"&gt;At risk&lt;/span&gt;</pre></div>
+    </div>
+
+    <!-- Inline pills -->
+    <div class="g-component">
+      <div class="g-label">Inline pills — renewal type and billing state</div>
+      <div class="g-pill-row">
+        <span class="pill renewal">Renewal</span>
+        <span class="pill credit">Credit applied</span>
+        <span class="pill warning">Terms change</span>
+        <span class="pill pending">Pending SOPS</span>
+      </div>
+      <div class="g-code"><pre>&lt;span class="pill renewal"&gt;Renewal&lt;/span&gt;
+&lt;span class="pill credit"&gt;Credit applied&lt;/span&gt;
+&lt;span class="pill warning"&gt;Terms change&lt;/span&gt;
+&lt;span class="pill pending"&gt;Pending SOPS&lt;/span&gt;</pre></div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       7 · Table Status Pills
+  ══════════════════════════════════════════ -->
+  <div class="g-section" id="table-pills">
+    <div class="g-section-header">
+      <div class="g-section-title">Table Status Pills</div>
+      <div class="g-section-desc">Colored status badges for use inside <code>.opp-table td</code> cells. These are scoped to the <code>.opp-table</code> parent selector — they must be inside a table row to pick up the styles.</div>
+    </div>
+
+    <div class="g-preview flush">
+      <table class="opp-table" style="min-width:0;width:auto;">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Badge</th>
+            <th>Use for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="spacer-row"><td colspan="3"></td></tr>
+          <tr>
+            <td><code>.pill-green</code></td>
+            <td><span class="pill-green">Ready to Send</span></td>
+            <td class="cell-text">Completed, active, resolved</td>
+          </tr>
+          <tr>
+            <td><code>.pill-yellow</code></td>
+            <td><span class="pill-yellow">Pending Tenant ID</span></td>
+            <td class="cell-text">Pending, waiting, in progress</td>
+          </tr>
+          <tr>
+            <td><code>.pill-red</code></td>
+            <td><span class="pill-red">No Match Found</span></td>
+            <td class="cell-text">Blocked, error, failed</td>
+          </tr>
+          <tr>
+            <td><code>.pill-orange</code></td>
+            <td><span class="pill-orange">In Review</span></td>
+            <td class="cell-text">Under review, escalated</td>
+          </tr>
+          <tr>
+            <td><code>.pill-cyan</code></td>
+            <td><span class="pill-cyan">New</span></td>
+            <td class="cell-text">Newly created, unread</td>
+          </tr>
+          <tr>
+            <td><code>.pill-blue</code></td>
+            <td><span class="pill-blue">On Track</span></td>
+            <td class="cell-text">Informational, tracking</td>
+          </tr>
+          <tr>
+            <td><code>.pill-gray</code></td>
+            <td><span class="pill-gray">Closed</span></td>
+            <td class="cell-text">Closed, archived, inactive</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       8 · Banners
+  ══════════════════════════════════════════ -->
+  <div class="g-section" id="banners">
+    <div class="g-section-header">
+      <div class="g-section-title">Banners</div>
+      <div class="g-section-desc">Inline alert banners placed inside a <code>.bk-section</code>. Use <code>.banner</code> for warnings, <code>.banner.info</code> for informational notes.</div>
+    </div>
+
+    <div class="bk-card">
+      <div class="bk-section">
+        <div class="banner"><b>Warning:</b> Verify payment terms before submitting this quote. Net-30 required for Enterprise tier.</div>
+      </div>
+      <div class="bk-section">
+        <div class="banner info"><b>Note:</b> This discount has been pre-approved for accounts in the Healthcare vertical.</div>
+      </div>
+    </div>
+    <div class="g-code"><pre>&lt;!-- Inside a .bk-section: --&gt;
+&lt;div class="banner"&gt;&lt;b&gt;Warning:&lt;/b&gt; Verify payment terms.&lt;/div&gt;
+&lt;div class="banner info"&gt;&lt;b&gt;Note:&lt;/b&gt; Discount pre-approved.&lt;/div&gt;</pre></div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       9 · Misc: Chips, Date Divider, Typing Indicator
+  ══════════════════════════════════════════ -->
+  <div class="g-section" id="misc">
+    <div class="g-section-header">
+      <div class="g-section-title">Chips, Date Divider &amp; Typing Indicator</div>
+    </div>
+
+    <!-- Chips -->
+    <div class="g-component">
+      <div class="g-label">Chips / Tags — compact metadata labels</div>
+      <div class="g-preview">
+        <div class="chips">
+          <span class="chip">Healthcare</span>
+          <span class="chip">Q4 2026</span>
+          <span class="chip">New Logo</span>
+          <span class="chip">350 Seats</span>
+          <span class="chip">Slack Core</span>
+        </div>
+      </div>
+      <div class="g-code"><pre>&lt;div class="chips"&gt;
+  &lt;span class="chip"&gt;Healthcare&lt;/span&gt;
+  &lt;span class="chip"&gt;Q4 2026&lt;/span&gt;
+&lt;/div&gt;</pre></div>
+    </div>
+
+    <!-- Date divider -->
+    <div class="g-component">
+      <div class="g-label">Date Divider — separates messages by day</div>
+      <div class="g-preview">
+        <div class="date-divider">Today</div>
+      </div>
+      <div class="g-code"><pre>&lt;div class="date-divider"&gt;Today&lt;/div&gt;</pre></div>
+    </div>
+
+    <!-- Typing indicator -->
+    <div class="g-component">
+      <div class="g-label">Typing Indicator — bot "thinking" state</div>
+      <div class="g-preview">
+        <div class="msg">
+          <div class="avatar app" style="opacity:.5;">
+            <img src="assets/icons/slackbot-icon.png" style="width:28px;height:28px;border-radius:4px;object-fit:cover;" alt="" />
+          </div>
+          <div>
+            <div class="meta"><span class="username">Quote Assistant</span><span class="app-tag">APP</span></div>
+            <div class="body">
+              <div class="bk-card">
+                <div class="bk-section" style="display:flex;align-items:center;gap:10px;padding:12px 14px;">
+                  <div style="display:flex;gap:5px;align-items:center;">
+                    <span style="width:7px;height:7px;border-radius:50%;background:var(--slack-text-muted);display:inline-block;animation:dot-bounce 1.2s ease-in-out infinite;"></span>
+                    <span style="width:7px;height:7px;border-radius:50%;background:var(--slack-text-muted);display:inline-block;animation:dot-bounce 1.2s ease-in-out infinite 0.2s;"></span>
+                    <span style="width:7px;height:7px;border-radius:50%;background:var(--slack-text-muted);display:inline-block;animation:dot-bounce 1.2s ease-in-out infinite 0.4s;"></span>
+                  </div>
+                  <span style="font-size:13px;color:var(--slack-text-muted);">Looking up Tenant ID…</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="g-code"><pre>&lt;!-- Wrap the whole .msg in a .step and reveal with advance() --&gt;
+&lt;div class="bk-section" style="display:flex;align-items:center;gap:10px;padding:12px 14px;"&gt;
+  &lt;div style="display:flex;gap:5px;align-items:center;"&gt;
+    &lt;span style="width:7px;height:7px;border-radius:50%;background:var(--slack-text-muted);
+                 display:inline-block;animation:dot-bounce 1.2s ease-in-out infinite;"&gt;&lt;/span&gt;
+    &lt;span style="width:7px;height:7px;border-radius:50%;background:var(--slack-text-muted);
+                 display:inline-block;animation:dot-bounce 1.2s ease-in-out infinite 0.2s;"&gt;&lt;/span&gt;
+    &lt;span style="width:7px;height:7px;border-radius:50%;background:var(--slack-text-muted);
+                 display:inline-block;animation:dot-bounce 1.2s ease-in-out infinite 0.4s;"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;span style="font-size:13px;color:var(--slack-text-muted);"&gt;Processing…&lt;/span&gt;
+&lt;/div&gt;</pre></div>
+    </div>
+
+    <!-- Step visibility note -->
+    <div style="padding:14px 16px;background:#fff;border:1px solid var(--slack-border);border-radius:8px;font-size:13px;color:var(--slack-text-muted);">
+      <strong style="color:var(--slack-text);">Step visibility system</strong> — Wrap any element in <code>.step</code> (uses <code>display:grid</code> when visible) or <code>.step-block</code> (uses <code>display:block</code>). They start hidden. Call <code>advance(['step-id'], this)</code> to reveal. Never add <code>display:block</code> as an inline style to a step element.
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       10 · Opportunity Table
+  ══════════════════════════════════════════ -->
+  <div class="g-section" id="table">
+    <div class="g-section-header">
+      <div class="g-section-title">Opportunity Table</div>
+      <div class="g-section-desc">The app-home table component with toolbar, filter input, sortable column headers, and status pills. Used in <code>#home-pane</code>.</div>
+    </div>
+
+    <div class="opp-table-card">
+      <div class="opp-table-toolbar">
+        <div class="opp-table-toolbar-left">
+          <span class="opp-table-title">Open opportunities</span>
+          <span class="opp-table-count">3</span>
+        </div>
+        <div class="opp-table-toolbar-right">
+          <div class="opp-filter-bar">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.6 10.6L14 14"/></svg>
+            <input type="text" placeholder="Filter table…" />
+          </div>
+          <button class="opp-icon-btn" aria-label="Expand">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>
+          </button>
+          <button class="opp-icon-btn" aria-label="More options">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="3" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="8" cy="13" r="1.3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="opp-table-body-card">
+        <div style="overflow-x:auto;">
+          <table class="opp-table">
+            <thead>
+              <tr>
+                <th style="width:200px;">Signal<span class="col-resizer"></span></th>
+                <th style="width:200px;">Account<span class="col-resizer"></span></th>
+                <th style="width:120px;">ACV<span class="col-resizer"></span></th>
+                <th style="width:140px;">Product<span class="col-resizer"></span></th>
+                <th style="width:160px;">Status<span class="col-resizer"></span></th>
+                <th style="width:160px;">Action<span class="col-resizer"></span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="spacer-row"><td colspan="6"></td></tr>
+              <tr>
+                <td><span class="cell-icon">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#007A5A" stroke-width="1.4"/><path d="M7 10l2.5 2.5L14 7.5" stroke="#007A5A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Auto-attached · 9:05 AM
+                </span></td>
+                <td><a class="opp-link">Acme Corporation</a></td>
+                <td><span class="cell-text">$42,000</span></td>
+                <td>Slack Core</td>
+                <td><span class="pill-green">Ready to Send</span></td>
+                <td><button class="btn primary" style="white-space:nowrap;">Send →</button></td>
+              </tr>
+              <tr>
+                <td><span class="cell-icon">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#1264a3" stroke-width="1.4"/><path d="M10 6v5l3 2" stroke="#1264a3" stroke-width="1.4" stroke-linecap="round"/></svg>
+                  Tenant ID not attached · 1 hr ago
+                </span></td>
+                <td><a class="opp-link">Summit Retail Group</a></td>
+                <td><span class="cell-text">$18,500</span></td>
+                <td>Slack Core</td>
+                <td><span class="pill-yellow">Pending Tenant ID</span></td>
+                <td><button class="btn primary" style="white-space:nowrap;">Attach →</button></td>
+              </tr>
+              <tr>
+                <td><span class="cell-icon">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#E03131" stroke-width="1.4"/><path d="M10 7v4M10 13.5v.5" stroke="#E03131" stroke-width="1.4" stroke-linecap="round"/></svg>
+                  No match found · 22 min ago
+                </span></td>
+                <td><a class="opp-link">Bright Systems Inc.</a></td>
+                <td><span class="cell-text">$24,000</span></td>
+                <td>Slack Core</td>
+                <td><span class="pill-red">No Match Found</span></td>
+                <td><button class="btn primary" style="white-space:nowrap;">Resolve →</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       11 · CSS Tokens
+  ══════════════════════════════════════════ -->
+  <div class="g-section" id="tokens">
+    <div class="g-section-header">
+      <div class="g-section-title">CSS Design Tokens</div>
+      <div class="g-section-desc">All tokens live in <code>src/styles/tokens.css</code>. Never hardcode these values — always use the CSS custom property. Never define new custom properties outside <code>tokens.css</code>.</div>
+    </div>
+
+    <div class="g-preview">
+      <div class="g-token-grid">
+
+        <div class="g-swatch">
+          <div class="g-swatch-color" style="background:#3F0E40;"></div>
+          <div><div class="g-swatch-name">--slack-aubergine</div><div class="g-swatch-hex">#3F0E40</div></div>
+        </div>
+
+        <div class="g-swatch">
+          <div class="g-swatch-color" style="background:#4D1A4F;"></div>
+          <div><div class="g-swatch-name">--slack-aubergine-side</div><div class="g-swatch-hex">#4D1A4F</div></div>
+        </div>
+
+        <div class="g-swatch">
+          <div class="g-swatch-color" style="background:#611F69;"></div>
+          <div><div class="g-swatch-name">--slack-purple-accent</div><div class="g-swatch-hex">#611F69</div></div>
+        </div>
+
+        <div class="g-swatch">
+          <div class="g-swatch-color" style="background:#1264A3;"></div>
+          <div><div class="g-swatch-name">--slack-active</div><div class="g-swatch-hex">#1264A3</div></div>
+        </div>
+
+        <div class="g-swatch">
+          <div class="g-swatch-color" style="background:#007A5A;"></div>
+          <div><div class="g-swatch-name">--slack-green</div><div class="g-swatch-hex">#007A5A</div></div>
+        </div>
+
+        <div class="g-swatch">
+          <div class="g-swatch-color" style="background:#ECB22E;"></div>
+          <div><div class="g-swatch-name">--slack-yellow</div><div class="g-swatch-hex">#ECB22E</div></div>
+        </div>
+
+        <div class="g-swatch">
+          <div class="g-swatch-color" style="background:#E01E5A;"></div>
+          <div><div class="g-swatch-name">--slack-red</div><div class="g-swatch-hex">#E01E5A</div></div>
+        </div>
+
+        <div class="g-swatch">
+          <div class="g-swatch-color" style="background:#1D1C1D;"></div>
+          <div><div class="g-swatch-name">--slack-text</div><div class="g-swatch-hex">#1D1C1D</div></div>
+        </div>
+
+        <div class="g-swatch">
+          <div class="g-swatch-color" style="background:#616061;"></div>
+          <div><div class="g-swatch-name">--slack-text-muted</div><div class="g-swatch-hex">#616061</div></div>
+        </div>
+
+        <div class="g-swatch">
+          <div class="g-swatch-color" style="background:#1264A3;border:none;"></div>
+          <div><div class="g-swatch-name">--slack-text-link</div><div class="g-swatch-hex">#1264A3</div></div>
+        </div>
+
+        <div class="g-swatch">
+          <div class="g-swatch-color" style="background:#FFFFFF;border:1px solid #E0E0E0;"></div>
+          <div><div class="g-swatch-name">--slack-bg</div><div class="g-swatch-hex">#FFFFFF</div></div>
+        </div>
+
+        <div class="g-swatch">
+          <div class="g-swatch-color" style="background:#F8F8F8;border:1px solid #E0E0E0;"></div>
+          <div><div class="g-swatch-name">--slack-hover</div><div class="g-swatch-hex">#F8F8F8</div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="margin-top:16px;padding:14px 16px;background:#fff;border:1px solid var(--slack-border);border-radius:8px;font-size:13px;color:var(--slack-text-muted);line-height:1.6;">
+      <strong style="color:var(--slack-text);">Border &amp; shadow tokens</strong><br/>
+      <code>--slack-border</code> · <code>--slack-border-strong</code> · <code>--slack-hairline</code> · <code>--card-border</code> · <code>--shadow-card</code> · <code>--bk-border-color</code>
+    </div>
+  </div>
+
+</div>
+<!-- end g-content -->
+
+</body>
+</html>

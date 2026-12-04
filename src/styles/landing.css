@@ -44,6 +44,35 @@ body {
   display: flex;
   align-items: center;
   gap: 14px;
+  flex: 1;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-fork-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sf-text);
+  text-decoration: none;
+  border: 1px solid var(--sf-border);
+  border-radius: 8px;
+  padding: 6px 14px;
+  background: var(--sf-surface);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+}
+
+.topbar-fork-btn:hover {
+  border-color: var(--sf-blue);
+  color: var(--sf-blue);
+  box-shadow: 0 2px 8px rgba(0,112,210,0.08);
 }
 
 .sf-logo {
@@ -76,25 +105,27 @@ body {
 /* ── Hero band ── */
 .hero {
   width: 100%;
-  background: var(--sf-navy);
+  background: linear-gradient(145deg, #032D60 0%, #0A4A90 100%);
   padding: 52px 32px 56px;
   text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
 .hero .eyebrow {
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.55);
-  margin-bottom: 14px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 16px;
 }
 
 .hero h1 {
-  font-size: 36px;
+  font-size: 38px;
   font-weight: 700;
   color: #FFFFFF;
   line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .hero h1 span {
@@ -174,6 +205,7 @@ body {
   border: 1px solid var(--sf-border);
   border-radius: 12px;
   padding: 10px 16px 10px 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 
 .team-member img {
@@ -227,7 +259,14 @@ body {
   text-decoration: none;
   border: 1px solid var(--sf-blue);
   border-radius: 12px;
-  padding: 2px 8px;
+  padding: 3px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.feedback-link:hover {
+  background: rgba(0,112,210,0.06);
 }
 
 /* ── Comparison writeup ── */
@@ -251,6 +290,11 @@ body {
   border: 1px solid var(--sf-border);
   border-radius: 12px;
   padding: 18px 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.comparison-col.new-col {
+  border-left: 3px solid var(--sf-green);
 }
 
 .comparison-heading {
@@ -328,11 +372,12 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
 }
 
 .flow-card:hover {
   border-color: var(--sf-blue);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  box-shadow: 0 8px 24px rgba(0,112,210,0.12);
   transform: translateY(-2px);
 }
 
@@ -382,12 +427,25 @@ body {
   line-height: 1.5;
 }
 
-.flow-card .arrow {
-  font-size: 18px;
+.flow-card .card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
   color: var(--sf-blue);
   margin-top: auto;
-  padding-top: 8px;
-  align-self: flex-end;
+  padding-top: 16px;
+  letter-spacing: 0.01em;
+}
+
+.flow-card .card-cta svg {
+  flex-shrink: 0;
+  transition: transform 0.15s;
+}
+
+.flow-card:hover .card-cta svg {
+  transform: translateX(2px);
 }
 
 .flow-card .card-btns {
@@ -424,13 +482,44 @@ body {
   width: 100%;
   border: none;
   border-top: 1px solid var(--sf-border);
-  margin: 8px 0 40px;
+  margin: 8px 0 32px;
+}
+
+.footer-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .footer {
   font-size: 11px;
   color: #b0b0b0;
-  text-align: center;
+}
+
+.footer-gallery {
+  flex-shrink: 0;
+}
+
+.gallery-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sf-blue);
+  text-decoration: none;
+  border: 1px solid var(--sf-border);
+  border-radius: 8px;
+  padding: 6px 14px;
+  background: var(--sf-surface);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.gallery-link:hover {
+  border-color: var(--sf-blue);
+  box-shadow: 0 2px 8px rgba(0,112,210,0.1);
 }
 
 /* ── Flow selection modal ── */

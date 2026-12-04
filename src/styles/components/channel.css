@@ -4,8 +4,10 @@
     padding: 10px 20px;
     display: flex; align-items: center; gap: 12px;
     justify-content: space-between;
+    position: relative; z-index: 61;
+    background: #fff;
   }
-  .channel-header .title-row { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 15px; }
+  .channel-header .title-row { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 18px; }
   .channel-header .subtitle { font-size: 12px; color: var(--slack-text-muted); margin-top: 2px; }
   .channel-header .actions { display: flex; align-items: center; gap: 6px; color: var(--slack-text-muted); }
   .channel-header .actions .huddle-btn {
@@ -28,9 +30,15 @@
   .channel-header .actions .huddle-btn svg:last-child { color: var(--slack-text-muted); }
   .channel-header .actions .header-icon {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 28px; height: 28px;
+    width: 28px; height: 28px; border-radius: 6px;
     color: var(--slack-text-muted);
+    background: none; border: none; padding: 0; cursor: pointer; font-family: inherit;
   }
-  .header-tabs { display: flex; gap: 22px; padding: 0 20px; border-bottom: 1px solid var(--slack-hairline); font-size: 14px; color: var(--slack-text-muted); }
-  .header-tabs .tab { padding: 8px 0; cursor: default; }
-  .header-tabs .tab.active { color: var(--slack-text); border-bottom: 2px solid var(--slack-text); font-weight: 700; }
+  .channel-header .actions .header-icon:hover { background: rgba(29,28,29,0.06); }
+  .channel-header .actions .sf-header__slackbot-btn.active {
+    background: rgba(var(--slack-active-rgb, 29,28,29), 0.12);
+    color: var(--slack-text);
+  }
+  .header-tabs { display: flex; gap: 0; padding: 0 16px; border-bottom: 1px solid var(--slack-hairline); font-size: 13px; color: var(--slack-text-muted); }
+  .header-tabs .tab { padding: 10px 8px 12px; cursor: default; }
+  .header-tabs .tab.active { color: var(--slack-text); border-bottom: 2px solid #83388A; font-weight: 700; }

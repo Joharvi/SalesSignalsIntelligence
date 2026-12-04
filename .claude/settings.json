@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -n \"DOMContentLoaded\\\\|addEventListener.*load\\\\|window.onload\\\\|\\\\$\\(document\\\\|jQuery\\(\" \"/Users/jgarciaconde/claude/Project Charles Master Folder/SalesSignalsOppty_V1.0-6thNov_alifiya/src/js/main.js\")",
+      "Bash(awk 'NR>=3183 && NR<=5000 && /DD-2026-04821/' \"/Users/jgarciaconde/claude/Project Charles Master Folder/SalesSignalsOppty_V1.0-6thNov_alifiya/index.html\")",
+      "Bash(python3)",
+      "Bash(git -C \"/Users/jgarciaconde/claude/Project Charles Master Folder/SalesSignalsOppty_V1.0-6thNov_alifiya\" status)"
+    ]
+  }
+}

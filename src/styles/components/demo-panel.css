@@ -100,7 +100,7 @@
   }
 
 
-/* ---------- Demo panel (dark guided-tour card) ---------- */
+/* ---------- Demo panel (guided-tour card) ---------- */
 
   /* ═══════════════════════════════════════════════════════════
      Demo Panel — guided tour card
@@ -115,11 +115,12 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    background: #1E1523;
-    color: #fff;
+    background: #F0EEF2;
+    color: #1D1C1D;
     padding: 20px 16px 24px;
     font-size: 13px;
     line-height: 1.5;
+    border-right: 1px solid rgba(29,28,29,0.1);
     transition: width 0.25s ease, padding 0.25s ease, opacity 0.2s;
   }
   body.panel-collapsed .demo-panel {
@@ -138,7 +139,7 @@
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.07em;
-    color: #C479E3;
+    color: #611F69;
     text-transform: uppercase;
     line-height: 1.4;
     flex: 1;
@@ -149,9 +150,9 @@
     flex-shrink: 0;
   }
   .dp-icon-btn {
-    background: rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.07);
     border: none;
-    color: rgba(255,255,255,0.65);
+    color: #616061;
     width: 24px;
     height: 24px;
     border-radius: 6px;
@@ -164,7 +165,7 @@
     padding: 0;
     transition: background 0.15s;
   }
-  .dp-icon-btn:hover { background: rgba(255,255,255,0.18); }
+  .dp-icon-btn:hover { background: rgba(0,0,0,0.13); }
   .dp-progress {
     display: flex;
     gap: 4px;
@@ -173,16 +174,18 @@
     height: 3px;
     flex: 1;
     border-radius: 2px;
-    background: rgba(255,255,255,0.14);
+    background: rgba(0,0,0,0.12);
     transition: background 0.35s ease;
   }
-  .dp-seg.done   { background: #C479E3; }
-  .dp-seg.active { background: rgba(196,121,227,0.5); }
+  .dp-seg.done   { background: #611F69; }
+  .dp-seg.active { background: rgba(97,31,105,0.4); }
   .dp-flow-name {
-    font-size: 13px;
-    font-weight: 800;
-    color: #fff;
-    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #616061;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
   }
   .dp-body {
     display: flex;
@@ -191,36 +194,36 @@
   }
   .dp-title {
     margin: 0;
-    font-size: 18px;
-    font-weight: 900;
-    line-height: 1.25;
-    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #1D1C1D;
   }
   .dp-desc {
     margin: 0;
-    font-size: 13px;
-    color: rgba(255,255,255,0.72);
+    font-size: 12.5px;
+    color: #616061;
     line-height: 1.65;
   }
   .dp-cta {
-    background: rgba(255,255,255,0.08);
+    background: #E8E5EC;
     border-radius: 10px;
     padding: 12px 14px;
     display: flex;
     gap: 10px;
     align-items: flex-start;
-    font-size: 13px;
-    color: rgba(255,255,255,0.88);
-    line-height: 1.5;
+    font-size: 12px;
+    color: #4A4A4A;
+    line-height: 1.55;
   }
   .dp-cta-arrow {
-    color: #C479E3;
+    color: #611F69;
     font-weight: 700;
-    font-size: 16px;
+    font-size: 15px;
     flex-shrink: 0;
-    line-height: 1.35;
+    line-height: 1.4;
   }
-  .dp-cta strong { color: #fff; font-weight: 700; }
+  .dp-cta strong { color: #1D1C1D; font-weight: 700; }
   .dp-footer {
     display: flex;
     flex-direction: column;
@@ -231,7 +234,7 @@
     display: flex;
     align-items: center;
     gap: 7px;
-    color: rgba(255,255,255,0.45);
+    color: #868686;
     font-size: 12px;
     cursor: pointer;
     user-select: none;
@@ -239,7 +242,7 @@
   .dp-autoplay input[type="checkbox"] {
     width: 16px;
     height: 16px;
-    accent-color: #C479E3;
+    accent-color: #611F69;
     cursor: pointer;
   }
   .dp-nav {
@@ -258,23 +261,23 @@
     transition: background 0.15s;
   }
   .dp-btn-back {
-    background: rgba(255,255,255,0.1);
-    color: rgba(255,255,255,0.75);
+    background: #E0DCE6;
+    color: #1D1C1D;
   }
-  .dp-btn-back:hover { background: rgba(255,255,255,0.18); }
+  .dp-btn-back:hover { background: #D4D0DA; }
   .dp-btn-next {
-    background: #fff;
-    color: #1E1523;
+    background: #611F69;
+    color: #fff;
   }
-  .dp-btn-next:hover { background: #F0E6F6; }
+  .dp-btn-next:hover { background: #521860; }
   .dp-btn-restart {
     flex: 0 0 auto;
     padding: 9px 12px;
-    background: rgba(255,255,255,0.08);
-    color: rgba(255,255,255,0.6);
+    background: #E0DCE6;
+    color: #616061;
     font-size: 16px;
   }
-  .dp-btn-restart:hover { background: rgba(255,255,255,0.18); color: #fff; }
+  .dp-btn-restart:hover { background: #D4D0DA; color: #1D1C1D; }
   /* Expand pill — visible only when panel is collapsed */
   .dp-expand-pill {
     display: none;
@@ -282,10 +285,11 @@
     left: 0;
     top: 50%;
     transform: translateY(-50%);
-    background: #1E1523;
-    color: #C479E3;
+    background: #F0EEF2;
+    color: #611F69;
     border: none;
-    border-radius: 6px;
+    border-right: 1px solid rgba(29,28,29,0.1);
+    border-radius: 0 6px 6px 0;
     padding: 12px 6px;
     cursor: pointer;
     font-size: 11px;
@@ -294,7 +298,7 @@
     text-transform: uppercase;
     writing-mode: vertical-lr;
     z-index: 200;
-    box-shadow: 2px 0 8px rgba(0,0,0,0.25);
+    box-shadow: 2px 0 8px rgba(0,0,0,0.1);
     animation: pulse 1.6s ease-out infinite;
   }
   body.panel-collapsed .dp-expand-pill { display: block; }
@@ -311,13 +315,13 @@
     border-radius: 8px;
     border: none;
     cursor: pointer;
-    background: rgba(255,255,255,0.08);
-    color: rgba(255,255,255,0.5);
+    background: rgba(0,0,0,0.05);
+    color: #868686;
     text-align: left;
     transition: background 0.15s, color 0.15s;
   }
   .dp-flow-switcher button.active {
-    background: rgba(196,121,227,0.18);
-    color: #C479E3;
+    background: rgba(97,31,105,0.1);
+    color: #611F69;
   }
-  .dp-flow-switcher button:hover:not(.active) { background: rgba(255,255,255,0.14); color: rgba(255,255,255,0.75); }
+  .dp-flow-switcher button:hover:not(.active) { background: rgba(0,0,0,0.09); color: #1D1C1D; }

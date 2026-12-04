@@ -1,130 +1,122 @@
 // ============================================================
-// scenarios.js — pricing scenario metadata for this prototype
-// Each object maps to one scenario card.
-// Phase 3 will render the cards from this data automatically.
-// For now, these values are the source of truth — the HTML
-// cards reference the same numbers.
+// scenarios.js — Tenant ID resolution option metadata
+// Each object maps to one resolution path card.
 // ============================================================
 
 window.DEMO_SCENARIOS = [
 
   {
-    id:              "standard",
-    label:           "Scenario 1",
-    name:            "Health Cloud Expansion",
-    term:            "12 mo",
-    subtitle:        "Health Cloud only",
-    totalPrice:      "$89,100",
-    totalRaw:        89100,
-    blendedDiscount: "10%",
-    isRecommended:   false,
-
-    approvalTier:    "auto",
-    approvalLabel:   "✓ Auto-approved",
-    winRate:         "52%",
-    simDelta:        "vs. similar −6 pts",
-    simDirection:    "negative",
-    acvDisplay:      "ACV +$89,100",
-    commission:      "~$8,910",
-
-    punchline: "Lightest entry point — Health Cloud to unify the AmSurg-acquired facilities. No Agentforce Voice yet. Expand contact center automation at renewal once core platform value is proven.",
-
-    intel: {
-      challenge:    "Contact center can't scale across 91 hospitals + 300 AmSurg sites — fragmented patient routing and manual dispatch driving FTE costs.",
-      solving:      "Health Cloud Enterprise unifies patient and ops data across legacy and acquired facilities — single view of all locations from day one.",
-      salesAngle:   "Land on platform unification first. Similar health systems reduced cross-site ops overhead by 30% in year one before adding AI automation."
-    },
-
-    products: [
-      { name: "Health Cloud Enterprise", sku: "HC-ENT-USR", qty: 300, term: "12 mo", listPrice: 330, discount: 10, salesPrice: 297, total: 89100 }
-    ],
-
-    spiffs: [
-      { label: "Q4 New Logo Accelerator",       eligible: true  },
-      { label: "Multi-Year Commitment Bonus",    eligible: false },
-      { label: "Data Cloud Attach Spiff",        eligible: false }
-    ]
-  },
-
-  {
-    id:              "recommended",
-    label:           "Scenario 2",
-    name:            "HC + Agentforce Voice",
-    term:            "12 mo",
-    subtitle:        "Health Cloud + Agentforce Voice",
-    totalPrice:      "$107,115",
-    totalRaw:        107115,
-    blendedDiscount: "12%",
+    id:              "auto",
+    label:           "Option 1",
+    name:            "Auto-Attach",
+    term:            "Instant",
+    subtitle:        "Tenant ID resolved automatically",
+    totalPrice:      "$42,000",
+    totalRaw:        42000,
+    blendedDiscount: "0%",
     isRecommended:   true,
     recommendedTag:  "Recommended",
 
-    approvalTier:    "mgr",
-    approvalLabel:   "⚠ Manager approval",
-    winRate:         "79%",
-    simDelta:        "vs. similar on par",
+    approvalTier:    "auto",
+    approvalLabel:   "✓ Auto-approved",
+    winRate:         "94%",
+    simDelta:        "vs. similar +12 pts",
     simDirection:    "positive",
-    acvDisplay:      "ACV +$107,115",
-    commission:      "~$10,712",
+    acvDisplay:      "ACV $42,000",
+    commission:      "~$4,200",
 
-    punchline: "Directly addresses both challenges — Health Cloud unifies AmSurg facilities while Agentforce Voice automates contact center dispatch. Outcome-based story for the November QBR. Matches 3 comparable won healthcare deals. Within Manager threshold.",
+    punchline: "Tenant ID matched from Salesforce org record — no manual steps required. Quote ready to send in under 60 seconds.",
 
     intel: {
-      challenge:    "Manual scheduling and dispatch driving FTE costs up across 91 hospitals — 2.7% workforce reduction means no headcount relief, automation is the only path.",
-      solving:      "Health Cloud + Agentforce Voice (Genesys BYOT) automates patient dispatch and care coordination — reduces FTE dependency and delivers measurable cost takeout tied to the November QBR.",
-      salesAngle:   "Lead with outcome-based ROI: \"Similar health systems cut scheduling FTE costs by 25% in year one.\" Tie pricing to cost takeout, not per-seat. Address the QBR deadline directly — Eduardo is presenting this roadmap to the board in November."
+      challenge:    "Sales rep needs Slack Tenant ID attached to Core Edition quote before it can be sent to the customer.",
+      solving:      "Bot resolved Tenant ID automatically from the connected Salesforce org record — attached to quote instantly with no SOPS ticket.",
+      salesAngle:   "Fastest path to customer. No wait time, no ticket queue. Use when the org record is linked in Salesforce."
     },
 
     products: [
-      { name: "Health Cloud Enterprise",        sku: "HC-ENT-USR",  qty: 300, term: "12 mo", listPrice: 330,   discount: 12, salesPrice: 290.4, total: 87120 },
-      { name: "Agentforce Voice (Genesys BYOT)", sku: "AGV-BYOT",    qty: 1,   term: "12 mo", listPrice: 12000, discount: 12, salesPrice: 10560, total: 10560 },
-      { name: "Premier Success Plan",           sku: "PSP-STD",     qty: 1,   term: "12 mo", listPrice: 9435,  discount: 0,  salesPrice: 9435,  total: 9435  }
+      { name: "Slack Core Edition", sku: "SLK-CORE-USR", qty: 350, term: "12 mo", listPrice: 10, discount: 0, salesPrice: 10, total: 42000 }
     ],
 
     spiffs: [
-      { label: "Q4 New Logo Accelerator",       eligible: true  },
-      { label: "Agentforce Voice Launch Bonus",  eligible: true  },
-      { label: "Multi-Year Commitment Bonus",    eligible: false }
+      { label: "New Business Accelerator",   eligible: true  },
+      { label: "Core Edition Launch Bonus",  eligible: true  },
+      { label: "Multi-Year Commitment Bonus", eligible: false }
     ]
   },
 
   {
-    id:              "strategic",
-    label:           "Scenario 3",
-    name:            "36-Month Strategic Commitment",
-    term:            "36 mo",
-    subtitle:        "Multi-year expansion + cross-sell",
-    totalPrice:      "$330,975",
-    totalRaw:        330975,
-    annualPrice:     "$110,325",
-    blendedDiscount: "22%",
+    id:              "partial",
+    label:           "Option 2",
+    name:            "Confirm Match",
+    term:            "~2 min",
+    subtitle:        "Partial match — confirmation required",
+    totalPrice:      "$42,000",
+    totalRaw:        42000,
+    blendedDiscount: "0%",
     isRecommended:   false,
 
-    approvalTier:    "dd",
-    approvalLabel:   "⚠ Deal Desk approval",
-    winRate:         "67%",
-    simDelta:        "vs. similar +6 pts",
+    approvalTier:    "mgr",
+    approvalLabel:   "⚠ Confirmation required",
+    winRate:         "81%",
+    simDelta:        "vs. similar on par",
     simDirection:    "positive",
-    acvDisplay:      "ACV +$110,325",
-    commission:      "~$11,033/yr",
+    acvDisplay:      "ACV $42,000",
+    commission:      "~$4,200",
 
-    punchline: "Multi-year lock-in with deepest discount — brings Health Cloud, Agentforce Voice, and Premier Success across all facilities over 36 months. Highest total value but requires Deal Desk approval and strong multi-year commitment from the customer.",
+    punchline: "Bot found a likely Tenant ID match but confidence is below threshold — one-click confirmation from the AE is required before attaching to the quote.",
 
     intel: {
-      challenge:    "CFO needs a 3-year cost certainty story alongside the operational transformation pitch — single-year deals don't fit the board roadmap Eduardo is presenting in November.",
-      solving:      "36-month commitment locks in price across Health Cloud, Agentforce Voice, and Premier Success — gives the CFO cost certainty and Ascension the full platform story for the board.",
-      salesAngle:   "Frame as a transformation investment, not a product purchase. Year 1 ROI from FTE cost takeout, Year 2 from data-driven care coordination, Year 3 from cross-facility AI automation at scale."
+      challenge:    "Multiple Slack orgs registered to the same domain — bot needs AE to confirm the right Tenant ID before attaching.",
+      solving:      "Present the matched options with confidence scores. AE selects the correct org and attaches in one click — no SOPS ticket needed.",
+      salesAngle:   "Quick path with minimal friction. Use when the customer has multiple Slack workspaces."
     },
 
     products: [
-      { name: "Health Cloud Enterprise",        sku: "HC-ENT-USR",  qty: 300, term: "36 mo", listPrice: 395.9, discount: 22, salesPrice: 308.8, total: 277920 },
-      { name: "Agentforce Voice (Genesys BYOT)", sku: "AGV-BYOT",    qty: 1,   term: "36 mo", listPrice: 12000, discount: 22, salesPrice: 9360,  total: 28080  },
-      { name: "Premier Success Plan",           sku: "PSP-STD",     qty: 1,   term: "36 mo", listPrice: 8325,  discount: 0,  salesPrice: 8325,  total: 24975  }
+      { name: "Slack Core Edition", sku: "SLK-CORE-USR", qty: 350, term: "12 mo", listPrice: 10, discount: 0, salesPrice: 10, total: 42000 }
     ],
 
     spiffs: [
-      { label: "Q4 New Logo Accelerator",       eligible: true  },
-      { label: "Multi-Year Commitment Bonus",    eligible: true  },
-      { label: "Data Cloud Attach Spiff",        eligible: true  }
+      { label: "New Business Accelerator",   eligible: true  },
+      { label: "Core Edition Launch Bonus",  eligible: false },
+      { label: "Multi-Year Commitment Bonus", eligible: false }
+    ]
+  },
+
+  {
+    id:              "manual",
+    label:           "Option 3",
+    name:            "SOPS Ticket",
+    term:            "~2 hours",
+    subtitle:        "Manual resolution via SOPS",
+    totalPrice:      "$42,000",
+    totalRaw:        42000,
+    blendedDiscount: "0%",
+    isRecommended:   false,
+
+    approvalTier:    "dd",
+    approvalLabel:   "⚠ SOPS ticket required",
+    winRate:         "68%",
+    simDelta:        "vs. similar −8 pts",
+    simDirection:    "negative",
+    acvDisplay:      "ACV $42,000",
+    commission:      "~$4,200",
+
+    punchline: "No Tenant ID found automatically — a SOPS ticket is created to resolve it manually. Estimated resolution time is 2 hours.",
+
+    intel: {
+      challenge:    "Customer's Slack org is not linked in Salesforce and cannot be auto-matched — requires manual lookup by the SOPS team.",
+      solving:      "Bot creates a SOPS ticket automatically with all required fields pre-filled. AE is notified in Slack when the Tenant ID is ready.",
+      salesAngle:   "Slowest path but fully automated handoff. Use as a last resort when no org record is available."
+    },
+
+    products: [
+      { name: "Slack Core Edition", sku: "SLK-CORE-USR", qty: 350, term: "12 mo", listPrice: 10, discount: 0, salesPrice: 10, total: 42000 }
+    ],
+
+    spiffs: [
+      { label: "New Business Accelerator",  eligible: false },
+      { label: "Core Edition Launch Bonus", eligible: false },
+      { label: "Multi-Year Commitment Bonus", eligible: false }
     ]
   }
 

@@ -7,18 +7,18 @@
 
 window.DEMO_ACCOUNT = {
 
-  // ── Flow 01 account (Ascension Health) ──────────────────
-  companyName:    "Ascension Health Alliance",
-  companyShort:   "Ascension Health",
-  industry:       "Healthcare",
-  product:        "Health Cloud Enterprise",
-  acv:            "$480K",
-  renewalDate:    "Dec 31, 2026",
-  seatsUsed:      1740,
-  seatsTotal:     2000,
-  seatsPercent:   "87%",
-  seatsLabel:     "1,740 of 2,000 seats activated",
-  daysToRenewal:  65,
+  // ── Flow 01 account (Acme Corporation — auto-attach path) ─
+  companyName:    "Acme Corporation",
+  companyShort:   "Acme Corp",
+  industry:       "Technology",
+  product:        "Slack Core Edition",
+  acv:            "$42,000",
+  renewalDate:    "Mar 31, 2027",
+  seatsUsed:      280,
+  seatsTotal:     350,
+  seatsPercent:   "80%",
+  seatsLabel:     "280 of 350 seats activated",
+  daysToRenewal:  118,
 
   // Account Executive persona
   ae: {
@@ -28,15 +28,15 @@ window.DEMO_ACCOUNT = {
     color:    "#E8912D"
   },
 
-  // ── Flow 02 account (Goodyear) ───────────────────────────
+  // ── Flow 02 account (Bright Systems — manual SOPS path) ───
   flow02: {
-    companyName:  "Goodyear Tire & Rubber Company",
-    companyShort: "Goodyear",
-    product:      "UE+ 300",
-    acv:          "$100K",
-    renewalDate:  "Oct 2, 2027",
-    daysToRenewal: 47,
-    contract:     "05098649"
+    companyName:   "Bright Systems Inc.",
+    companyShort:  "Bright Systems",
+    product:       "Slack Pro + Core Edition",
+    acv:           "$28,500",
+    renewalDate:   "Jun 15, 2027",
+    daysToRenewal: 193,
+    contract:      "QT-00938271"
   }
 
 };

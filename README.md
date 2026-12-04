@@ -1,49 +1,81 @@
-# Slack App Prototype Template
+# Tenant ID Auto-Attachment — Slack Prototype
 
-A browser-runnable, interactive Slack app prototype built for stakeholder demos. No installs, no server, no terminal. Open one file and it runs.
+An interactive Slack app prototype built for stakeholder demos. No installs, no server, no terminal — open one HTML file and it runs in any browser.
 
-This is a **template** — fork it, swap the account data, and you have a new demo in minutes. The current implementation is **Sales Signals**, an agentic selling assistant embedded in Slack.
-
-> **[→ View live template demo](https://joharvi.github.io/SalesSignalsIntelligence/index.html?flow=04)**
+This is a **template**. Fork it, swap the data files, and you have a new demo in minutes. The current implementation is **Tenant ID Auto-Attachment**, an agentic Slackbot that resolves Core Edition Tenant IDs without leaving Slack.
 
 ---
 
-## How to use it
+## Live demos
 
-1. **Fork or clone** this repository
-2. **Open `landing-page.html`** by double-clicking it — the landing page opens in your browser
-3. **Click a flow card** to see the flow description and phases
-4. **Click "Start demo →"** in the modal — the prototype opens with that flow already active
+| | Link |
+|---|---|
+| **Landing page** | [Open landing page](https://pages.git.soma.salesforce.com/jgarciaconde/Unified-Prototype-Template/landing-page.html) |
+| **Flow 01 — Auto-Attach Happy Path** | [Start Flow 01](https://pages.git.soma.salesforce.com/jgarciaconde/Unified-Prototype-Template/index.html?flow=01) |
+| **Flow 02 — Manual SOPS Escalation** | [Start Flow 02](https://pages.git.soma.salesforce.com/jgarciaconde/Unified-Prototype-Template/index.html?flow=02) |
 
-> If the page looks unstyled (no colors, broken icons), open it in Chrome or Safari. Firefox can restrict local file access. Alternatively, use the Live Server extension in VS Code: right-click `landing-page.html` → Open with Live Server.
+> **Fork or clone this template:** [git.soma.salesforce.com/jgarciaconde/Unified-Prototype-Template](https://git.soma.salesforce.com/jgarciaconde/Unified-Prototype-Template)
+
+---
+
+## What this prototype shows
+
+### Today's experience
+- AE discovers that a Core Edition quote requires a Slack Tenant ID before it can be sent
+- AE manually creates a SOPS ticket with the customer details and waits for the ops team to respond
+- Resolution typically takes 1–4 hours depending on queue depth
+- AE returns to the quote, copies the Tenant ID from the SOPS ticket, and manually updates the quote record
+- Delays accumulate when quoting multiple Core Edition opportunities in the same week
+- No visibility into ticket status — AE must check SOPS manually or ping the ops team on Slack
+
+### Tenant ID Auto-Attachment
+- Bot detects Core Edition quote and automatically searches for a matching Slack Tenant ID
+- When found, Tenant ID is attached to the quote in under 60 seconds — no manual steps
+- When a partial match is found, AE confirms the right workspace in one click
+- When no match is found, bot auto-creates a SOPS ticket with all fields pre-filled and notifies AE when resolved
+- Full audit trail: every attachment logged with source, timestamp, and resolution path
+- AE never leaves Slack — quote is ready to send from the same thread
+
+---
+
+## Demo flows
+
+### Flow 01 — Auto-Attach: Happy Path
+*Tenant ID resolved automatically*
+
+Bot detects a pending Core Edition quote, finds the Tenant ID automatically from the Salesforce org record, attaches it to the quote, and confirms the quote is ready to send. (~3 min)
+
+| Phase | What happens |
+|-------|-------------|
+| 1 · Quote Detection | Bot spots a Core Edition quote pending a Tenant ID |
+| 2 · Tenant Lookup | Bot searches for a matching Slack Tenant ID |
+| 3 · Auto-Attachment | Tenant ID matched and attached automatically |
+| 4 · Quote Ready | AE confirms and sends the quote to the customer |
+
+### Flow 02 — Manual SOPS: Escalation Path
+*No match found — SOPS ticket created*
+
+Bot cannot resolve the Tenant ID automatically. A SOPS ticket is created with all fields pre-filled, and the AE is notified in Slack when the Tenant ID is ready. (~3 min)
+
+| Phase | What happens |
+|-------|-------------|
+| 1 · Quote Detection | Bot spots a Core Edition quote pending a Tenant ID |
+| 2 · Tenant Lookup | Bot searches — no match found for this org |
+| 3 · SOPS Ticket | Bot creates a SOPS ticket automatically |
+| 4 · Resolution | SOPS team resolves — AE notified and quote ready |
+
+---
+
+## How to use the template
+
+1. **Fork or clone** this repository from [git.soma.salesforce.com/jgarciaconde/Unified-Prototype-Template](https://git.soma.salesforce.com/jgarciaconde/Unified-Prototype-Template)
+2. **Open `landing-page.html`** in Chrome or Safari — the landing page opens immediately
+3. **Click a flow card** to read the description and phases
+4. **Click "Start demo"** in the modal — the prototype opens with that flow active
+
+> If the page looks unstyled, open it in Chrome or Safari. Firefox can restrict local file access. Alternatively, right-click `landing-page.html` in VS Code → Open with Live Server.
 
 You can also open `index.html` directly to skip the landing page and start the demo immediately.
-
----
-
-## What you're looking at
-
-### Landing page (`landing-page.html`)
-The entry point. Shows project context, team credits, a comparison writeup, and clickable flow cards. Clicking a card opens a modal with the flow description and phase list. "Start demo" navigates to the prototype with the selected flow active.
-
-### Prototype (`index.html`)
-A full Slack-style interface with a dark **guide panel** on the left:
-
-```
-┌──────────────────────────────────────────────────────────────────┐
-│  Guide panel  │              Slack window                        │
-│  (dark, left) │  Sidebar  │  Main conversation                   │
-│               │           │                                      │
-│  Tells you    │  Channel  │  Messages and cards appear           │
-│  what to      │  list     │  here as you click through           │
-│  click next   │           │                                      │
-└──────────────────────────────────────────────────────────────────┘
-```
-
-The guide panel tells you what phase you're in, what the screen is showing, and what to click next. Two demo flows are included:
-
-- **Flow 01 — Existing Business:** AE spots a buying signal and builds three pricing scenarios
-- **Flow 02 — Early Renewal:** Early renewal is flagged and the AE generates a quote
 
 ---
 
@@ -52,41 +84,26 @@ The guide panel tells you what phase you're in, what the screen is showing, and 
 Everything content-specific lives in four small data files. You don't need to touch the HTML or JavaScript.
 
 | File | What to change |
-|------|---------------|
-| `data/flows.js` | Landing page flows: names, descriptions, phases, team credits, comparison text |
+|------|----------------|
+| `data/flows.js` | Landing page: title, flow cards, team credits, comparison text |
 | `data/account.js` | Company name, ACV, seats, renewal date, AE persona |
 | `data/demo-steps.js` | Guide panel text: phase labels, step titles, descriptions, CTAs |
 | `data/scenarios.js` | Pricing scenario names, prices, products, approval tiers |
 
-Edit these, save, and refresh the browser. Changes appear immediately.
-
-For anything beyond these files — adding a new step, implementing a Figma design, changing colors — use Claude (see below).
+Edit these files, save, and refresh the browser. Changes appear immediately.
 
 ---
 
 ## How the demo engine works
 
 ### Step reveal system
-Every message and card in the Slack window starts hidden. When the user clicks a button, JavaScript reveals the next group of elements with a short animation. The guide panel updates to show the next instruction.
-
-The core function is `advance(['step-id-1', 'step-id-2'])`. It:
-1. Makes the listed elements visible
-2. Scrolls the conversation to them
-3. Updates the guide panel with the next phase/title/description
-
-The guide content — what the panel shows at each step — is entirely driven by `data/demo-steps.js`. No guide text is hardcoded in the HTML.
+Every message and card in the Slack window starts hidden. Clicking a button calls `advance(['step-id-1', 'step-id-2'])`, which makes the listed elements visible, scrolls to them, and updates the guide panel with the next instruction. Guide content is entirely driven by `data/demo-steps.js` — no narration is hardcoded in the HTML.
 
 ### Landing page data system
-`landing-page.html` is a skeleton with empty placeholders. On load, `src/js/landing-loader.js` reads `window.DEMO_FLOWS` from `data/flows.js` and renders all content: the header, team credits, comparison writeup, flow cards, and modal. Nothing in the landing page HTML is hardcoded — everything comes from the data file.
+`landing-page.html` is a skeleton with empty placeholders. On load, `src/js/landing-loader.js` reads `window.DEMO_FLOWS` from `data/flows.js` and renders all content: header, team credits, comparison writeup, flow cards, and modal.
 
 ### Flow selection and hand-off
-When the user clicks "Start demo →" in the landing page modal:
-1. `sessionStorage` is set to record they came from the landing page
-2. The browser navigates to `index.html?flow=01` (or `?flow=02`)
-3. `index.html` reads the `?flow` parameter and activates the correct flow
-4. The intro modal is skipped — the user already selected a flow and read the description
-
-Pressing **Back** at step 1 in the prototype returns to `landing-page.html`.
+Clicking "Start demo" in the modal sets a `sessionStorage` flag, navigates to `index.html?flow=01` (or `02`), and the prototype reads the `?flow` parameter to activate the correct flow. The intro modal is skipped — the user already selected a flow.
 
 ---
 
@@ -95,16 +112,15 @@ Pressing **Back** at step 1 in the prototype returns to `landing-page.html`.
 ```
 landing-page.html       Entry point. Open this first.
 index.html              The Slack prototype. Can also be opened directly.
-SalesSignals-v2.0.html  Original single-file backup. Do not edit.
 
 data/
   flows.js              Landing page content: flows, team, comparison
-  account.js            Account and persona data
+  account.js            Account and persona data (Acme Corporation / Jordan Lee)
   scenarios.js          Pricing scenario metadata
   demo-steps.js         Guide panel content for every step
 
 assets/
-  icons/                7 SVG/PNG icons used in the prototype
+  icons/                SVG/PNG icons used in the prototype
 
 src/
   styles/
@@ -132,13 +148,11 @@ docs/
 
 ## Customizing with Claude
 
-This project is designed for AI-assisted editing. The `.claude/` folder contains detailed instructions that Claude reads automatically when you open this project in Claude Code (VS Code extension or CLI). You don't need to explain the file structure — just describe what you want.
+This project is designed for AI-assisted editing. The `.claude/` folder contains detailed instructions that Claude reads automatically when you open this project in Claude Code. Just describe what you want:
 
-Example prompts:
 - *"Change the demo account to [Company]. Update data/account.js with: company [X], ACV [X], renewal date [X], AE name [X]."*
 - *"Update data/flows.js to add a third flow card: name [X], description [X], phases [list them]."*
 - *"Add a new step after 'step-challenges' showing a Block Kit card titled '[Title]'."*
-- *"I have a Figma design at [URL]. Implement it as a new demo step after 'step-scenarios'."*
 
 See [`docs/how-to-ask-claude.md`](docs/how-to-ask-claude.md) for a full set of copy-paste prompts.
 
