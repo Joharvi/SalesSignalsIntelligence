@@ -10,11 +10,11 @@ This is a **template**. Fork it, swap the data files, and you have a new demo in
 
 | | Link |
 |---|---|
-| **Landing page** | [Open landing page](https://pages.git.soma.salesforce.com/jgarciaconde/Unified-Prototype-Template/landing-page.html) |
-| **Flow 01 — Auto-Attach Happy Path** | [Start Flow 01](https://pages.git.soma.salesforce.com/jgarciaconde/Unified-Prototype-Template/index.html?flow=01) |
-| **Flow 02 — Manual SOPS Escalation** | [Start Flow 02](https://pages.git.soma.salesforce.com/jgarciaconde/Unified-Prototype-Template/index.html?flow=02) |
+| **Landing page** | [Open landing page](https://joharvi.github.io/SalesSignalsIntelligence/landing-page.html) |
+| **Flow 01 — Auto-Attach Happy Path** | [Start Flow 01](https://joharvi.github.io/SalesSignalsIntelligence/index.html?flow=01) |
+| **Flow 02 — Manual SOPS Escalation** | [Start Flow 02](https://joharvi.github.io/SalesSignalsIntelligence/index.html?flow=02) |
 
-> **Fork or clone this template:** [git.soma.salesforce.com/jgarciaconde/Unified-Prototype-Template](https://git.soma.salesforce.com/jgarciaconde/Unified-Prototype-Template)
+> **Fork or clone this template:** [github.com/Joharvi/SalesSignalsIntelligence](https://github.com/Joharvi/SalesSignalsIntelligence)
 
 ---
 
@@ -68,7 +68,7 @@ Bot cannot resolve the Tenant ID automatically. A SOPS ticket is created with al
 
 ## How to use the template
 
-1. **Fork or clone** this repository from [git.soma.salesforce.com/jgarciaconde/Unified-Prototype-Template](https://git.soma.salesforce.com/jgarciaconde/Unified-Prototype-Template)
+1. **Fork or clone** this repository from [github.com/Joharvi/SalesSignalsIntelligence](https://github.com/Joharvi/SalesSignalsIntelligence)
 2. **Open `landing-page.html`** in Chrome or Safari — the landing page opens immediately
 3. **Click a flow card** to read the description and phases
 4. **Click "Start demo"** in the modal — the prototype opens with that flow active

@@ -44,35 +44,6 @@ body {
   display: flex;
   align-items: center;
   gap: 14px;
-  flex: 1;
-}
-
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.topbar-fork-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--sf-text);
-  text-decoration: none;
-  border: 1px solid var(--sf-border);
-  border-radius: 8px;
-  padding: 6px 14px;
-  background: var(--sf-surface);
-  transition: border-color 0.15s, box-shadow 0.15s;
-  white-space: nowrap;
-}
-
-.topbar-fork-btn:hover {
-  border-color: var(--sf-blue);
-  color: var(--sf-blue);
-  box-shadow: 0 2px 8px rgba(0,112,210,0.08);
 }
 
 .sf-logo {
